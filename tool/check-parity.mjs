@@ -20,7 +20,7 @@ const ONLY_JS = new Map([
   ['failureCode', 'the FailureCode constructor in Dart'],
   ['Fail', '`Err` in Dart'],
   ['EncryptedStore', 'Dart has no cipher without a dependency'],
-  ...['SystemSecureStore', 'SecretBackend'].map((name) => [name, 'in shared_kernel_secure_storage, which brings native code']),
+  ...['SystemSecureStore', 'SecretBackend'].map((name) => [name, 'in shared_kernel_flutter, since a plugin needs Flutter']),
   ...['readFailed', 'writeFailed'].map((name) => [name, 'an adapter writes the one line itself in Dart']),
   ...['WebStorageStore', 'WebStorageLike'].map((name) => [name, 'PreferencesStore covers the web in shared_kernel_flutter']),
   ['FailureDetails', 'named parameters in Dart'],

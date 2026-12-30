@@ -47,6 +47,17 @@ expect(palette.unreadablePairs, isEmpty);
 | Class | Is a | Uses |
 |---|---|---|
 | `PreferencesStore` | `KeyValueStore` | `shared_preferences`. Not for secrets |
+| `SystemSecureStore` | `SecureStore` | `flutter_secure_storage`: the Keychain and the Keystore |
 | `DeveloperLogger` | `Logger` | `dart:developer`, so lines show in DevTools |
 
-For a token, use [`shared_kernel_secure_storage`](https://pub.dev/packages/shared_kernel_secure_storage).
+A token goes to the encrypted one. `SecureStore` is a type of its own, so a token cannot be handed to a plain store:
+
+```dart
+const SecureStore secrets = SystemSecureStore();
+
+await secrets.write('session', token);
+switch (await secrets.read('session')) {
+  case Ok(:final value): resume(value); // null when nothing is kept
+  case Err(): signInAgain();            // the safe is locked or broken
+}
+```
