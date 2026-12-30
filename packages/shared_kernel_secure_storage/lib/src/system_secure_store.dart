@@ -22,6 +22,12 @@ final class SystemSecureStore extends Repository implements SecureStore {
   );
 
   @override
+  Future<Result<List<String>>> keys([String prefix = Chars.empty]) => guard(
+    () async => [...(await _storage.readAll()).keys.where((key) => key.startsWith(prefix))],
+    toFailure: _readFailed,
+  );
+
+  @override
   Future<Result<void>> remove(String key) => guard(() => _storage.delete(key: key), toFailure: _writeFailed);
 
   static Failure _readFailed(Object error) => Failure(FailureCodes.storageRead, cause: error);

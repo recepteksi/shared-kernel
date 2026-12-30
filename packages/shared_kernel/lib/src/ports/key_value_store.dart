@@ -8,6 +8,9 @@ abstract interface class KeyValueStore {
   /// Keeps [value] under [key].
   Future<Result<void>> write(String key, String value);
 
+  /// The keys that start with [prefix], in no order; every key without one.
+  Future<Result<List<String>>> keys([String prefix]);
+
   /// Forgets [key]. Forgetting what was never kept is fine.
   Future<Result<void>> remove(String key);
 }
@@ -33,6 +36,10 @@ final class InMemoryKeyValueStore implements SecureStore {
     _values[key] = value;
     return const Ok(null);
   }
+
+  @override
+  Future<Result<List<String>>> keys([String prefix = '']) async =>
+      Ok([..._values.keys.where((key) => key.startsWith(prefix))]);
 
   @override
   Future<Result<void>> remove(String key) async {

@@ -5,6 +5,7 @@ The small core every app shares, so no app writes it again. Pure Dart, one depen
 - **`Result`**: a value, or the failure that stopped it. The compiler asks you to handle both.
 - **`Failure` and `FailureCodes`**: one list of codes for every app and its server. An app adds only its own.
 - **`Entity`, `ValueObject`, `ReadModel`, `UseCase`, `Repository`, `Service`**: equality, rules and error handling, done once.
+  An entity is `==` only when every field is, so Bloc and Riverpod draw what changed; ask `isSameAs` for "the same one".
 - **`KeyValueStore`, `Logger`, `Clock`**: ports you plug an adapter into, with one ready for tests.
 - **`Chars`, `Numbers`, `TimeUnits`, `Patterns`**: the literals that otherwise repeat in every file.
 - **`Spacing`, `Radii`, `TextSizes`, `Motion`, `Breakpoints`, `contrastRatio`**: design tokens as plain numbers.

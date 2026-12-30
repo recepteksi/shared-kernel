@@ -34,6 +34,12 @@ void main() {
     expect(good.mapFailure((_) => other), good);
   });
 
+  test('hands over what was already checked, and says so when it was not', () {
+    expect((good.requireValue, bad.requireFailure), (2, failure));
+    expect(() => bad.requireValue, throwsStateError);
+    expect(() => good.requireFailure, throwsStateError);
+  });
+
   test('falls back only when it failed', () {
     expect((good.getOrElse((_) => 9), bad.getOrElse((_) => 9)), (2, 9));
   });

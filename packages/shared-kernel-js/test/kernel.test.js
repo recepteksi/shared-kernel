@@ -43,10 +43,10 @@ describe('a failure', () => {
   });
 
   it('is what an HTTP status stands for', () => {
-    const statuses = [200, 400, 401, 403, 404, 408, 409, 410, 418, 429, 500, 502, 503, 504, 599];
+    const statuses = [200, 400, 401, 403, 404, 408, 409, 410, 418, 422, 429, 500, 502, 503, 504, 599];
     assert.deepEqual(statuses.map((status) => Failure.fromHttpStatus(status).code.value), [
       'unexpected', 'validation', 'unauthorized', 'forbidden', 'not_found', 'timeout', 'conflict', 'not_found',
-      'validation', 'too_many_requests', 'server', 'bad_response', 'unavailable', 'timeout', 'server',
+      'unexpected', 'validation', 'too_many_requests', 'server', 'bad_response', 'unavailable', 'timeout', 'server',
     ]);
   });
 

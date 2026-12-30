@@ -13,7 +13,7 @@ const js = namesIn('packages/shared-kernel-js/src/index.ts', /export (?:type )?\
 
 /** TypeScript writes a validator as a function, so only the first letter differs. */
 const sameName = (name) => name[0].toUpperCase() + name.slice(1);
-const ONLY_DART = new Map([['Err', '`Fail` in TypeScript, beside the `fail` that makes one'], ['JsonFields', 'TypeScript narrows unknown JSON with the type guards']]);
+const ONLY_DART = new Map([['PropsEquality', 'JavaScript compares with equals(), never by itself'], ['ServerMessage', 'TypeScript follows with its next version'], ['Err', '`Fail` in TypeScript, beside the `fail` that makes one'], ['JsonFields', 'TypeScript narrows unknown JSON with the type guards']]);
 const ONLY_JS = new Map([
   ...['fail', 'ok', 'isOk', 'isFail', 'foldResult', 'getOrElse', 'mapResult', 'flatMapResult', 'mapFailure'].map((name) => [name, 'a method of Result in Dart']),
   ...['hasKey', 'isBlank', 'isBoolean', 'isFiniteNumber', 'isList', 'isNonEmptyString', 'isRecord', 'isString'].map((name) => [name, 'Dart has types at run time']),

@@ -22,4 +22,5 @@ export const isNonEmptyString = (value: unknown): value is string => isString(va
 export const isBlank = (value: string): boolean => value.trim() === '';
 
 export const hasKey = <K extends string>(value: unknown, key: K): value is Record<K, unknown> =>
-  isRecord(value) && Object.hasOwn(value, key);
+  // `Object.hasOwn` is missing before Safari 15.4 and Chrome 93.
+  isRecord(value) && Object.prototype.hasOwnProperty.call(value, key);

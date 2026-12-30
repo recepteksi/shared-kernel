@@ -16,6 +16,7 @@ void main() {
     expect(await store.read('old'), const Ok<String?>('1'));
     await store.write('token', 'abc');
     expect(await store.read('token'), const Ok<String?>('abc'));
+    expect((await store.keys('tok')).requireValue, ['token']);
     await store.remove('token');
     expect(await store.read('token'), const Ok<String?>(null));
   });
@@ -25,5 +26,6 @@ void main() {
     expect((await store.read('a')).failureOrNull?.code, FailureCodes.storageRead);
     expect((await store.write('a', '1')).failureOrNull?.code, FailureCodes.storageWrite);
     expect((await store.remove('a')).failureOrNull?.code, FailureCodes.storageWrite);
+    expect((await store.keys()).failureOrNull?.code, FailureCodes.storageRead);
   });
 }

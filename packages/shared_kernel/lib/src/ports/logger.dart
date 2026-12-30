@@ -18,6 +18,11 @@ abstract class Logger {
   /// Lets subclasses be `const`.
   const Logger();
 
+  /// The app's logger, which every `Repository` and `Service` without one of its own writes to.
+  ///
+  /// Silent until the app says otherwise, once, in `main`.
+  static Logger app = const SilentLogger();
+
   /// Writes one line.
   void log(LogLevel level, String message, {Object? error, StackTrace? stackTrace});
 
