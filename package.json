@@ -17,7 +17,7 @@
     "test": "npm test --workspaces",
     "check:pack": "npm run check:pack --workspaces",
     "check:dart": "dart format -o none --set-exit-if-changed packages && dart analyze --fatal-infos packages",
-    "check:generated": "node tool/generate.mjs --check && node tool/check-parity.mjs && node tool/version.mjs",
+    "check:generated": "node tool/generate.mjs --check && node tool/check-parity.mjs && node tool/version.mjs && node --test tool/version.test.mjs",
     "test:dart": "cd packages/shared_kernel && dart test && cd ../shared_kernel_lints && dart test && cd ../shared_kernel_flutter && flutter test",
     "verify:js": "npm run lint && npm run typecheck && npm run build && npm test && npm run check:pack",
     "verify": "npm run check:generated && npm run check:dart && npm run test:dart && npm run verify:js"

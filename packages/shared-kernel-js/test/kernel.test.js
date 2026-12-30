@@ -116,7 +116,7 @@ describe('the building blocks', () => {
     assert.equal(twice.failure.message, 'disk');
     assert.deepEqual([await notes.loadOr(broken), await notes.loadOr(async () => 5)], [0, 5]);
     assert.deepEqual(lines[0], ['error', 'Notes: Error: disk', 'disk']);
-    assert.equal(lines.length, 4);
+    assert.equal(lines.length, 6);
     assert.equal(await new Notes().loadOr(broken), 0);
     assert.ok(new Mail());
   });
