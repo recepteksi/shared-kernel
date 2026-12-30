@@ -1,4 +1,5 @@
 import 'package:meta/meta.dart';
+import 'package:shared_kernel/src/internal/debug_text.dart';
 import 'package:shared_kernel/src/internal/deep_equality.dart';
 
 /// Two of the same type with the same [props] are equal, lists, sets and maps inside them included.
@@ -22,6 +23,7 @@ abstract class PropsEquality {
   @nonVirtual
   int get hashCode => Object.hash(runtimeType, deepHash(props));
 
+  /// The type, and its fields while developing. A release build names the type only: a field can be a password.
   @override
-  String toString() => '$runtimeType(${props.join(', ')})';
+  String toString() => '$runtimeType(${debugText(() => props.join(', '))})';
 }

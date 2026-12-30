@@ -1,6 +1,6 @@
 name: Publish to npm
 
-# Started by release.yml on a tag such as js-v1.2.3. Each package names this workflow as its trusted publisher on npmjs.com, so
+# Started by release.yml on a tag such as shared-kernel-js-v1.2.3; the tag says which package. Each package names this workflow as its trusted publisher on npmjs.com, so
 # there is no token, and npm shows where each version was built. https://docs.npmjs.com/trusted-publishers
 
 on:
@@ -27,13 +27,12 @@ jobs:
       - name: Publish, unless this version is there already
         run: |
           set -euo pipefail
-          for folder in shared-kernel-js eslint-plugin-shared-kernel; do
-            cd "$GITHUB_WORKSPACE/packages/$folder"
-            name="$(node -p "require('./package.json').name")"
-            version="$(node -p "require('./package.json').version")"
-            if [ "$(npm view "$name@$version" version 2>/dev/null || true)" = "$version" ]; then
-              echo "::notice::$name $version is out already"
-              continue
-            fi
-            npm publish --access public
-          done
+          [ "$GITHUB_REF_TYPE" = tag ] || { echo "run this on a package tag" >&2; exit 1; }
+          cd "packages/${GITHUB_REF_NAME%-v*}"
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if [ "$(npm view "$name@$version" version 2>/dev/null || true)" = "$version" ]; then
+            echo "::notice::$name $version is out already"
+            exit 0
+          fi
+          npm publish --access public

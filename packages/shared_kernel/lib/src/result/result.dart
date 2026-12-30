@@ -1,6 +1,10 @@
 import 'package:meta/meta.dart';
 import 'package:shared_kernel/src/failure/failure.dart';
 
+// A sealed type and its cases have to be one library, so these are parts of it.
+part 'err.dart';
+part 'ok.dart';
+
 /// What came of something that can fail: a value, or the [Failure] that stopped it.
 ///
 /// A failure is part of the answer, so the caller cannot forget it the way an exception is forgotten:
@@ -43,7 +47,7 @@ sealed class Result<T> {
 
   /// The failure, where success was already ruled out. Throws a [StateError] on a value.
   Failure get requireFailure =>
-      fold((failure) => failure, (value) => throw StateError('Asked for the failure of Ok($value)'));
+      fold((failure) => failure, (value) => throw StateError('Asked for the failure of a result that is Ok'));
 
   /// One answer from either side.
   R fold<R>(R Function(Failure failure) onErr, R Function(T value) onOk);
@@ -63,58 +67,4 @@ sealed class Result<T> {
 
   /// The same result with its failure changed; a value passes through.
   Result<T> mapFailure(Failure Function(Failure failure) change) => fold((failure) => Err(change(failure)), Ok.new);
-}
-
-/// It worked, and this is the [value].
-final class Ok<T> extends Result<T> {
-  /// Wraps [value].
-  const Ok(this.value);
-
-  /// What came of it.
-  final T value;
-
-  @override
-  T get valueOrNull => value;
-
-  @override
-  Failure? get failureOrNull => null;
-
-  @override
-  R fold<R>(R Function(Failure failure) onErr, R Function(T value) onOk) => onOk(value);
-
-  @override
-  bool operator ==(Object other) => other is Ok<T> && other.value == value;
-
-  @override
-  int get hashCode => Object.hash(Ok, value);
-
-  @override
-  String toString() => 'Ok($value)';
-}
-
-/// It failed, and this is the [failure].
-final class Err<T> extends Result<T> {
-  /// Wraps [failure].
-  const Err(this.failure);
-
-  /// What stopped it.
-  final Failure failure;
-
-  @override
-  T? get valueOrNull => null;
-
-  @override
-  Failure get failureOrNull => failure;
-
-  @override
-  R fold<R>(R Function(Failure failure) onErr, R Function(T value) onOk) => onErr(failure);
-
-  @override
-  bool operator ==(Object other) => other is Err<T> && other.failure == failure;
-
-  @override
-  int get hashCode => Object.hash(Err, failure);
-
-  @override
-  String toString() => 'Err($failure)';
 }

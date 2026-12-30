@@ -1,15 +1,10 @@
 import { Repository } from '../base/repository.js';
-import type { Logger } from './logger.js';
+import type { Logger } from '../logging/logger.js';
 import type { Result } from '../result/result.js';
-import type { SecureStore } from './key-value-store.js';
+import type { SecretBackend } from './secret-backend.js';
+import type { SecureStore } from './secure-store.js';
 import { readFailed, writeFailed } from './storage-failures.js';
 
-/** The system's own safe, as `expo-secure-store` offers it. Any other fits with three small functions. */
-export interface SecretBackend {
-  getItemAsync(key: string): Promise<string | null>;
-  setItemAsync(key: string, value: string): Promise<void>;
-  deleteItemAsync(key: string): Promise<void>;
-}
 
 /**
  * Secrets in the Keychain or the Keystore:

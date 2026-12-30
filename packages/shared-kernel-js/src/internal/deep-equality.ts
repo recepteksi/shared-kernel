@@ -1,4 +1,4 @@
-/** Equality by content for lists, plain objects, dates, maps and sets, and `Object.is` for everything else. */
+/** Equality by content for lists, plain objects, dates, maps and sets, and identity for everything else. */
 export const deepEquals = (a: unknown, b: unknown): boolean => {
   if (Object.is(a, b)) return true;
   if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null) return false;
@@ -12,10 +12,17 @@ export const deepEquals = (a: unknown, b: unknown): boolean => {
   if (a instanceof Set && b instanceof Set) {
     return a.size === b.size && [...a].every((item) => [...b].some((other) => deepEquals(item, other)));
   }
+  // A regular expression, a URL or a promise keeps what it holds out of reach: only the same one is equal.
+  if (Object.keys(a).length === 0 && !isPlain(a)) return false;
   const left = a as Record<string, unknown>;
   const right = b as Record<string, unknown>;
   const keys = Object.keys(left);
   return keys.length === Object.keys(right).length && keys.every((key) => key in right && deepEquals(left[key], right[key]));
+};
+
+const isPlain = (value: object): boolean => {
+  const prototype: unknown = Object.getPrototypeOf(value);
+  return prototype === null || prototype === Object.prototype;
 };
 
 const hasEquals = (value: object): value is { equals(other: unknown): boolean } =>

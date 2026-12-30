@@ -1,16 +1,6 @@
 import type { Failure } from '../failure/failure.js';
-
-/** It worked, and this is the value. */
-export interface Ok<T> {
-  readonly ok: true;
-  readonly value: T;
-}
-
-/** It failed, and this is why. */
-export interface Fail<F = Failure> {
-  readonly ok: false;
-  readonly failure: F;
-}
+import { type Fail, fail } from './fail.js';
+import { type Ok, ok } from './ok.js';
 
 /**
  * What came of something that can fail: a value, or the failure that stopped it.
@@ -24,20 +14,6 @@ export interface Fail<F = Failure> {
  * ```
  */
 export type Result<T, F = Failure> = Ok<T> | Fail<F>;
-
-/** It worked. */
-export function ok(): Ok<void>;
-export function ok<T>(value: T): Ok<T>;
-export function ok<T>(value?: T): Ok<T | undefined> {
-  return { ok: true, value };
-}
-
-/** It did not. */
-export const fail = <F>(failure: F): Fail<F> => ({ ok: false, failure });
-
-export const isOk = <T, F>(result: Result<T, F>): result is Ok<T> => result.ok;
-
-export const isFail = <T, F>(result: Result<T, F>): result is Fail<F> => !result.ok;
 
 /** One answer from either side. */
 export const foldResult = <T, F, R>(result: Result<T, F>, onFail: (failure: F) => R, onOk: (value: T) => R): R =>

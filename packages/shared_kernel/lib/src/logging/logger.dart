@@ -1,17 +1,5 @@
-/// How much a log line matters.
-enum LogLevel {
-  /// Only while developing.
-  debug,
-
-  /// Worth knowing.
-  info,
-
-  /// Wrong, but handled.
-  warning,
-
-  /// Broken.
-  error,
-}
+import 'package:shared_kernel/src/logging/log_level.dart';
+import 'package:shared_kernel/src/logging/silent_logger.dart';
 
 /// Where an app writes what happened. Implement [log]; the rest come with it.
 abstract class Logger {
@@ -39,13 +27,4 @@ abstract class Logger {
   /// Broken.
   void error(String message, {Object? error, StackTrace? stackTrace}) =>
       log(LogLevel.error, message, error: error, stackTrace: stackTrace);
-}
-
-/// Writes nothing.
-final class SilentLogger extends Logger {
-  /// The only one needed.
-  const SilentLogger();
-
-  @override
-  void log(LogLevel level, String message, {Object? error, StackTrace? stackTrace}) {}
 }

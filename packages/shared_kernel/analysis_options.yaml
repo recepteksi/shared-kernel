@@ -15,3 +15,15 @@ linter:
     - public_member_api_docs
     - prefer_final_locals
     - unawaited_futures
+
+# The rules this library ships, on itself. The ones about second copies are off: this is the first copy.
+plugins:
+  shared_kernel_lints:
+    path: ../shared_kernel_lints
+    diagnostics:
+      use_kernel_chars: false
+      no_local_kernel_type: false
+      failure_codes_in_one_place: false
+      one_type_per_file: true
+      catch_only_in_guard: true
+      short_file: true

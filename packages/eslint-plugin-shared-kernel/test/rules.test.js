@@ -58,13 +58,39 @@ tester.run('failure-codes-in-one-place', plugin.rules['failure-codes-in-one-plac
 });
 
 describe('the plugin', () => {
-  it('turns every rule on in its recommended config', () => {
-    const { rules } = plugin.configs.recommended;
-    assert.deepEqual(Object.keys(rules), Object.keys(plugin.rules).map((name) => `shared-kernel/${name}`));
+  it('leaves how the code is written out of recommended, so an update never breaks an app', () => {
+    const rules = ['use-kernel-chars', 'no-local-kernel-type', 'failure-codes-in-one-place'];
+    assert.deepEqual(Object.keys(plugin.configs.recommended.rules), rules.map((name) => `shared-kernel/${name}`));
   });
 
   it('says the version of its package', () => {
     const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
     assert.equal(plugin.meta.version, version);
+  });
+});
+
+tester.run('one-type-per-file', plugin.rules['one-type-per-file'], {
+  valid: [
+    'export class A {} interface Hidden { a: string }',
+    'export interface A { a: string } export const make = (): A => ({ a: "" });',
+    'export const Kind = { a: 1 } as const; export type Kind = (typeof Kind)[keyof typeof Kind];',
+    'export interface A { a: string } export class A {}',
+    { code: 'export interface CardProps { a: string } export type Card = CardProps;', options: [{ ignore: 'Props$' }] },
+  ],
+  invalid: [
+    { code: 'export interface A { a: string } export class B {}', errors: [{ messageId: 'shared', data: { name: 'B', first: 'A' } }] },
+    { code: 'export type A = string; export type B = string; export default class C {}', errors: [{ messageId: 'shared' }, { messageId: 'shared' }] },
+  ],
+});
+
+tester.run('catch-only-in-guard', plugin.rules['catch-only-in-guard'], {
+  valid: ['try { a(); } finally { b(); }'],
+  invalid: [{ code: 'try { a(); } catch { b(); }', errors: [{ messageId: 'caught' }] }],
+});
+
+describe('strict', () => {
+  it('has every rule, those of recommended included', () => {
+    const { rules } = plugin.configs.strict;
+    for (const name of Object.keys(plugin.rules)) assert.equal(rules[`shared-kernel/${name}`], 'error', name);
   });
 });
