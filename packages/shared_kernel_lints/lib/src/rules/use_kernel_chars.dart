@@ -16,6 +16,7 @@ class UseKernelChars extends AnalysisRule {
     'use_kernel_chars',
     "This character is 'Chars.{0}' in shared_kernel.",
     correctionMessage: "Try writing 'Chars.{0}'.",
+    severity: DiagnosticSeverity.WARNING,
   );
 
   @override

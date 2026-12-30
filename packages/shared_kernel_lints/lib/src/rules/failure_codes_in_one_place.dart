@@ -17,7 +17,7 @@ class FailureCodesInOnePlace extends MultiAnalysisRule {
     'failure_code_is_shared',
     "'{0}' is 'FailureCodes.{1}' in shared_kernel.",
     correctionMessage: "Try using 'FailureCodes.{1}'.",
-    uniqueName: 'failure_code_is_shared',
+    severity: DiagnosticSeverity.WARNING,
   );
 
   /// A code declared outside the one file.
@@ -25,6 +25,7 @@ class FailureCodesInOnePlace extends MultiAnalysisRule {
     'failure_codes_in_one_place',
     'Failure codes are declared in one file, whose name ends in failure_codes.dart.',
     correctionMessage: 'Move it there. If another app could use it, add it to shared_kernel.',
+    severity: DiagnosticSeverity.WARNING,
   );
 
   @override
