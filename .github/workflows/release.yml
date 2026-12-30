@@ -43,7 +43,7 @@ jobs:
             echo "::notice::$version is released already"
             exit 0
           fi
-          for package in shared_kernel shared_kernel_flutter shared_kernel_lints; do
+          for package in shared_kernel shared_kernel_flutter shared_kernel_lints shared_kernel_secure_storage; do
             git tag "$package-v$version"
             git push origin "$package-v$version"
             gh workflow run publish-dart.yml --ref "$package-v$version"

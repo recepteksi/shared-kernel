@@ -7,6 +7,8 @@ Native.
 - **`Failure` and `FailureCodes`**: one list of codes for every app and its server. An app adds only its own.
 - **`Entity`, `ValueObject`, `ReadModel`, `UseCase`, `Repository`, `Service`**: equality, rules and error handling, done once.
 - **`KeyValueStore`, `Logger`, `Clock`**: ports you plug an adapter into, with one ready for tests.
+- **`SystemSecureStore`, `EncryptedStore`, `WebStorageStore`**: secrets in the system's safe (`expo-secure-store` fits as it is),
+  AES-256-GCM over any store for Node and the web, and the browser's storage.
 - **`Chars`, `Numbers`, `TimeUnits`, `Patterns`** and type guards such as `isRecord`.
 - **`Spacing`, `Radii`, `TextSizes`, `Motion`, `Breakpoints`, `contrastRatio`**: design tokens as plain numbers.
 

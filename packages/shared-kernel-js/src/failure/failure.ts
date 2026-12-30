@@ -7,6 +7,10 @@ export interface FailureDetails {
   readonly field?: string;
   /** Values for the translated sentence, such as a minimum length. */
   readonly params?: Readonly<Record<string, string | number>>;
+  /** A more exact key for the words than the code, when the server sent one. */
+  readonly messageKey?: string;
+  /** What happened, in English. For the log, never for the screen. */
+  readonly message?: string;
   /** What was thrown. For the log, never for the screen. */
   readonly cause?: unknown;
 }
@@ -33,7 +37,10 @@ const FIRST_SERVER_ERROR = 500;
  */
 export class Failure {
   readonly field?: string;
+  readonly messageKey?: string;
   readonly params: Readonly<Record<string, string | number>>;
+  /** What happened, in English. For the log, never for the screen. The code's word when nothing better was given. */
+  readonly message: string;
   readonly cause?: unknown;
 
   constructor(
@@ -41,7 +48,9 @@ export class Failure {
     details: FailureDetails = {},
   ) {
     if (details.field !== undefined) this.field = details.field;
+    if (details.messageKey !== undefined) this.messageKey = details.messageKey;
     if (details.cause !== undefined) this.cause = details.cause;
+    this.message = details.message ?? code.value;
     this.params = details.params ?? {};
   }
 
@@ -59,11 +68,12 @@ export class Failure {
     return this.code.kind;
   }
 
-  /** What may leave the process: no cause, because it can hold anything. */
-  toJSON(): { code: string; field?: string; params?: Readonly<Record<string, string | number>> } {
+  /** What may leave the process: neither message nor cause, because they can hold anything. */
+  toJSON(): { code: string; field?: string; messageKey?: string; params?: Readonly<Record<string, string | number>> } {
     return {
       code: this.code.value,
       ...(this.field === undefined ? {} : { field: this.field }),
+      ...(this.messageKey === undefined ? {} : { messageKey: this.messageKey }),
       ...(Object.keys(this.params).length === 0 ? {} : { params: this.params }),
     };
   }

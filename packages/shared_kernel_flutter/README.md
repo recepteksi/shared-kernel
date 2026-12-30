@@ -49,4 +49,4 @@ expect(palette.unreadablePairs, isEmpty);
 | `PreferencesStore` | `KeyValueStore` | `shared_preferences`. Not for secrets |
 | `DeveloperLogger` | `Logger` | `dart:developer`, so lines show in DevTools |
 
-For a token, implement `SecureStore` over the encrypted storage you trust. Its type keeps a secret out of the plain store.
+For a token, use [`shared_kernel_secure_storage`](https://pub.dev/packages/shared_kernel_secure_storage).

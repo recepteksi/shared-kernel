@@ -13,11 +13,15 @@ const js = namesIn('packages/shared-kernel-js/src/index.ts', /export (?:type )?\
 
 /** TypeScript writes a validator as a function, so only the first letter differs. */
 const sameName = (name) => name[0].toUpperCase() + name.slice(1);
-const ONLY_DART = new Map([['JsonFields', 'TypeScript narrows unknown JSON with the type guards']]);
+const ONLY_DART = new Map([['Err', '`Fail` in TypeScript, beside the `fail` that makes one'], ['JsonFields', 'TypeScript narrows unknown JSON with the type guards']]);
 const ONLY_JS = new Map([
-  ...['err', 'ok', 'isOk', 'isErr', 'foldResult', 'getOrElse', 'mapResult', 'flatMapResult', 'mapFailure'].map((name) => [name, 'a method of Result in Dart']),
+  ...['fail', 'ok', 'isOk', 'isFail', 'foldResult', 'getOrElse', 'mapResult', 'flatMapResult', 'mapFailure'].map((name) => [name, 'a method of Result in Dart']),
   ...['hasKey', 'isBlank', 'isBoolean', 'isFiniteNumber', 'isList', 'isNonEmptyString', 'isRecord', 'isString'].map((name) => [name, 'Dart has types at run time']),
   ['failureCode', 'the FailureCode constructor in Dart'],
+  ['Fail', '`Err` in Dart'],
+  ['EncryptedStore', 'Dart has no cipher without a dependency'],
+  ...['SystemSecureStore', 'SecretBackend'].map((name) => [name, 'in shared_kernel_secure_storage, which brings native code']),
+  ...['WebStorageStore', 'WebStorageLike'].map((name) => [name, 'PreferencesStore covers the web in shared_kernel_flutter']),
   ['FailureDetails', 'named parameters in Dart'],
   ['LogDetails', 'named parameters in Dart'],
 ]);

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Public, MIT, two languages, five packages, one version. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it holds the rules
+Public, MIT, two languages, six packages, one version. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it holds the rules
 for what belongs here, how to change a value, and how a release happens.
 
 - `npm run verify` runs every gate. Nothing is done while it is red.

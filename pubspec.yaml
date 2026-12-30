@@ -8,3 +8,4 @@ workspace:
   - packages/shared_kernel
   - packages/shared_kernel_flutter
   - packages/shared_kernel_lints
+  - packages/shared_kernel_secure_storage

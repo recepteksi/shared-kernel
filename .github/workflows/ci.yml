@@ -27,7 +27,7 @@ jobs:
       - run: npm run check:dart
       - run: npm run test:dart
       - name: Each package could be published as it is
-        run: for package in shared_kernel shared_kernel_flutter shared_kernel_lints; do (cd "packages/$package" && dart pub publish --dry-run); done
+        run: for package in shared_kernel shared_kernel_flutter shared_kernel_lints shared_kernel_secure_storage; do (cd "packages/$package" && dart pub publish --dry-run); done
 
   js:
     name: TypeScript (Node ${{ matrix.node }})

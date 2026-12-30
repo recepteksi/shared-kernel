@@ -36,7 +36,7 @@ npm run verify
 
 ## Versions
 
-All five packages share one version, and [semantic versioning](https://semver.org) decides it. While it starts with 0, a
+All six packages share one version, and [semantic versioning](https://semver.org) decides it. While it starts with 0, a
 breaking change raises the middle number.
 
 | Change | Example | Version |

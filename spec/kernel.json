@@ -14,13 +14,18 @@
     "millisecondsPerSecond": 1000, "secondsPerMinute": 60, "minutesPerHour": 60, "hoursPerDay": 24, "daysPerWeek": 7,
     "millisecondsPerMinute": 60000, "millisecondsPerHour": 3600000, "millisecondsPerDay": 86400000
   },
+  "radix": { "binary": 2, "decimal": 10, "hex": 16, "hexCharsPerByte": 2 },
+  "urlSchemes": { "http": "http://", "https": "https://", "mailto": "mailto:", "tel": "tel:" },
   "patterns": {
     "email": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
     "digitsOnly": "^\\d+$",
     "hasUppercase": "[A-Z]",
     "hasDigit": "[0-9]",
+    "hasSymbol": "[^A-Za-z0-9]",
     "hexColor": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$",
-    "httpUrl": "^https?://",
+    "opaqueHexColor": "^#[0-9a-fA-F]{6}$",
+    "sha256Hex": "^[0-9a-fA-F]{64}$",
+    "httpUrl": { "source": "^https?://", "ignoreCase": true },
     "uuid": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
   },
   "failureKinds": {

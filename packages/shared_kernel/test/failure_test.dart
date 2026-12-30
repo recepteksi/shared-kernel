@@ -49,6 +49,11 @@ void main() {
     expect(tooShort(8).hashCode, tooShort(8).hashCode);
     expect(tooShort(8), isNot(tooShort(9)));
     expect(tooShort(8), isNot(const Failure(FailureCodes.tooShort)));
+    expect(
+      const Failure(FailureCodes.conflict, messageKey: 'a'),
+      isNot(const Failure(FailureCodes.conflict, messageKey: 'b')),
+    );
+    expect('${const Failure(FailureCodes.server, message: 'boom')}', 'Failure(server, boom)');
     expect('${tooShort(8, 'why')}', 'Failure(too_short, cause: why)');
   });
 }

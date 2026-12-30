@@ -7,7 +7,7 @@ export interface Ok<T> {
 }
 
 /** It failed, and this is why. */
-export interface Err<F = Failure> {
+export interface Fail<F = Failure> {
   readonly ok: false;
   readonly failure: F;
 }
@@ -23,7 +23,7 @@ export interface Err<F = Failure> {
  * show(loaded.value);
  * ```
  */
-export type Result<T, F = Failure> = Ok<T> | Err<F>;
+export type Result<T, F = Failure> = Ok<T> | Fail<F>;
 
 /** It worked. */
 export function ok(): Ok<void>;
@@ -33,15 +33,15 @@ export function ok<T>(value?: T): Ok<T | undefined> {
 }
 
 /** It did not. */
-export const err = <F>(failure: F): Err<F> => ({ ok: false, failure });
+export const fail = <F>(failure: F): Fail<F> => ({ ok: false, failure });
 
 export const isOk = <T, F>(result: Result<T, F>): result is Ok<T> => result.ok;
 
-export const isErr = <T, F>(result: Result<T, F>): result is Err<F> => !result.ok;
+export const isFail = <T, F>(result: Result<T, F>): result is Fail<F> => !result.ok;
 
 /** One answer from either side. */
-export const foldResult = <T, F, R>(result: Result<T, F>, onErr: (failure: F) => R, onOk: (value: T) => R): R =>
-  result.ok ? onOk(result.value) : onErr(result.failure);
+export const foldResult = <T, F, R>(result: Result<T, F>, onFail: (failure: F) => R, onOk: (value: T) => R): R =>
+  result.ok ? onOk(result.value) : onFail(result.failure);
 
 /** The value, or what `fallback` makes of the failure. */
 export const getOrElse = <T, F>(result: Result<T, F>, fallback: (failure: F) => T): T =>
@@ -57,4 +57,4 @@ export const flatMapResult = <T, F, R, G>(result: Result<T, F>, next: (value: T)
 
 /** The same result with its failure changed; a value passes through. */
 export const mapFailure = <T, F, G>(result: Result<T, F>, change: (failure: F) => G): Result<T, G> =>
-  result.ok ? result : err(change(result.failure));
+  result.ok ? result : fail(change(result.failure));

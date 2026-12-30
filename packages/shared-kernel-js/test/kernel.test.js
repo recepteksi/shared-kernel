@@ -4,9 +4,9 @@ import { describe, it } from 'node:test';
 import * as kernel from 'shared-kernel';
 
 const {
-  Chars, Entity, Failure, FailureCodes, FailureKind, FixedClock, InMemoryKeyValueStore, Logger, LogLevel, NeutralColors,
-  Patterns, ReadModel, Repository, Service, SilentLogger, Spacing, SystemClock, ValueObject, containedIn, contrastRatio,
-  emailShape, err, failureCode, flatMapResult, foldResult, getOrElse, hasKey, hasReadableContrast, isBlank, isBoolean, isErr,
+  Chars, EncryptedStore, Entity, Failure, FailureCodes, FailureKind, FixedClock, InMemoryKeyValueStore, Logger, LogLevel, NeutralColors,
+  Patterns, ReadModel, Repository, Service, SilentLogger, Spacing, SystemClock, SystemSecureStore, ValueObject, WebStorageStore, containedIn, contrastRatio,
+  emailShape, fail, failureCode, flatMapResult, foldResult, getOrElse, hasKey, hasReadableContrast, isBlank, isBoolean, isFail,
   isFiniteNumber, isList, isNonEmptyString, isOk, isRecord, isString, lengthBetween, mapFailure, mapResult, matchesPattern,
   notBlank, notEmptyList, ok, withinRange,
 } = kernel;
@@ -16,10 +16,10 @@ const codeOf = (result) => result?.code.value ?? null;
 
 describe('a result', () => {
   const good = ok(2);
-  const bad = err(failure);
+  const bad = fail(failure);
 
   it('gives its value or its failure', () => {
-    assert.deepEqual([isOk(good), isErr(good), isOk(bad), isErr(bad)], [true, false, false, true]);
+    assert.deepEqual([isOk(good), isFail(good), isOk(bad), isFail(bad)], [true, false, false, true]);
     assert.deepEqual(ok(), { ok: true, value: undefined });
     assert.equal(foldResult(good, () => 'no', (n) => `got ${n}`), 'got 2');
     assert.equal(foldResult(bad, (f) => f.code.value, () => 'yes'), 'not_found');
@@ -31,7 +31,7 @@ describe('a result', () => {
     assert.equal(mapResult(bad, (n) => n * 2), bad);
     assert.equal(flatMapResult(bad, () => ok(1)), bad);
     assert.deepEqual([getOrElse(good, () => 9), getOrElse(bad, () => 9)], [2, 9]);
-    assert.deepEqual([mapFailure(bad, () => 'x'), mapFailure(good, () => 'x')], [err('x'), good]);
+    assert.deepEqual([mapFailure(bad, () => 'x'), mapFailure(good, () => 'x')], [fail('x'), good]);
   });
 });
 
@@ -51,19 +51,17 @@ describe('a failure', () => {
   });
 
   it('can be an app’s own, and never sends what was thrown', () => {
-    const wrongPin = new Failure(failureCode('wrong_pin', FailureKind.validation, 400), { field: 'pin', params: { left: 2 }, cause: new Error('secret') });
+    const wrongPin = new Failure(failureCode('wrong_pin', FailureKind.validation, 400), { field: 'pin', messageKey: 'errors.pin', message: 'secret', params: { left: 2 }, cause: new Error('secret') });
     assert.equal(wrongPin.kind, 'validation');
-    assert.equal(JSON.stringify(wrongPin), '{"code":"wrong_pin","field":"pin","params":{"left":2}}');
+    assert.equal(JSON.stringify(wrongPin), '{"code":"wrong_pin","field":"pin","messageKey":"errors.pin","params":{"left":2}}');
     assert.equal(JSON.stringify(failure), '{"code":"not_found"}');
+    assert.deepEqual([wrongPin.message, failure.message, `${failure.code}`, JSON.stringify([failure.code])], ['secret', 'not_found', 'not_found', '["not_found"]']);
     assert.deepEqual([String(wrongPin), String(failure)], ['Failure(wrong_pin, field: pin)', 'Failure(not_found)']);
   });
 });
 
 describe('the building blocks', () => {
-  class Task extends Entity {
-    constructor(id, title) { super(); this.key = id; this.title = title; }
-    get id() { return this.key; }
-  }
+  class Task extends Entity { constructor(id, title) { super({ id, title }); } }
   class Person extends Task {}
   class Email extends ValueObject {
     static create(raw) { return ValueObject.check(raw, [notBlank({ field: 'email' }), emailShape()], () => new Email(raw)); }
@@ -165,6 +163,70 @@ describe('the ports', () => {
     assert.equal(clock.now().getTime(), 1500);
     assert.ok(Math.abs(new SystemClock().now().getTime() - Date.now()) < 1000);
   });
+});
+
+describe('the encrypted store', () => {
+  const secret = Uint8Array.from({ length: 32 }, (_, i) => i);
+
+  it('gives back what it was given, and keeps nothing readable', async () => {
+    const under = new InMemoryKeyValueStore();
+    const store = new EncryptedStore(under, secret);
+    for (const value of ['token-123', '', 'şifre 👍'.repeat(500)]) {
+      assert.deepEqual(await store.write('session', value), ok());
+      assert.deepEqual(await store.read('session'), ok(value));
+      assert.ok(value === '' || !under.values.get('session').includes(value));
+    }
+    assert.deepEqual([await store.remove('session'), await store.read('session'), store.isSecure], [ok(), ok(null), true]);
+  });
+
+  it('writes the same value differently every time', async () => {
+    const under = new InMemoryKeyValueStore();
+    const store = new EncryptedStore(under, secret);
+    await store.write('a', 'same');
+    const first = under.values.get('a');
+    await store.write('a', 'same');
+    assert.notEqual(under.values.get('a'), first);
+  });
+
+  it('refuses a value that was changed, moved to another name, or sealed with another key', async () => {
+    const under = new InMemoryKeyValueStore();
+    const store = new EncryptedStore(under, secret);
+    await store.write('a', 'mine');
+    const sealed = under.values.get('a');
+    const last = Buffer.from(sealed, 'base64');
+    last[last.length - 1] ^= 1;
+    await under.write('changed', last.toString('base64'));
+    await under.write('moved', sealed);
+    await under.write('plain', 'not encrypted');
+    for (const name of ['changed', 'moved', 'plain']) assert.equal(codeOf((await store.read(name)).failure), 'storage_read');
+    assert.equal(codeOf((await new EncryptedStore(under, new Uint8Array(32)).read('a')).failure), 'storage_read');
+  });
+
+  it('wants a real key, and passes on what the store under it answers', async () => {
+    assert.throws(() => new EncryptedStore(new InMemoryKeyValueStore(), new Uint8Array(16)), RangeError);
+    const refuse = async () => fail(failure);
+    const broken = new EncryptedStore({ read: refuse, write: refuse, remove: refuse }, secret);
+    for (const answer of [await broken.read('a'), await broken.write('a', 'b'), await broken.remove('a')]) assert.equal(answer.failure, failure);
+  });
+});
+
+describe('the other stores', () => {
+  const kept = new Map();
+  const shelf = { getItem: (k) => kept.get(k) ?? null, setItem: (k, v) => void kept.set(k, v), removeItem: (k) => void kept.delete(k) };
+  const safe = { getItemAsync: async (k) => shelf.getItem(k), setItemAsync: async (k, v) => shelf.setItem(k, v), deleteItemAsync: async (k) => shelf.removeItem(k) };
+  const throwing = () => { throw new Error('full'); };
+
+  for (const [name, works, broken] of [
+    ['the browser', new WebStorageStore(() => shelf), new WebStorageStore(throwing)],
+    ['the system safe', new SystemSecureStore(safe), new SystemSecureStore({ getItemAsync: throwing, setItemAsync: throwing, deleteItemAsync: throwing })],
+  ]) {
+    it(`${name} keeps, reads and forgets, and answers a failure when it cannot`, async () => {
+      assert.deepEqual([await works.write('a', '1'), await works.read('a')], [ok(undefined), ok('1')]);
+      assert.deepEqual([await works.remove('a'), await works.read('a')], [ok(undefined), ok(null)]);
+      const codes = [await broken.read('a'), await broken.write('a', '1'), await broken.remove('a')].map((answer) => codeOf(answer.failure));
+      assert.deepEqual(codes, ['storage_read', 'storage_write', 'storage_write']);
+    });
+  }
 });
 
 describe('guards, colours and values', () => {

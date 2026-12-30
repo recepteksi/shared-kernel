@@ -1,7 +1,7 @@
 import { Failure } from '../failure/failure.js';
 import { FailureCodes } from '../failure/failure-codes.js';
 import { type Logger, SilentLogger } from '../ports/logger.js';
-import { err, ok, type Result } from '../result/result.js';
+import { fail, ok, type Result } from '../result/result.js';
 
 /**
  * The one place an app catches an error. Everything else writes the happy path and hands it over:
@@ -16,7 +16,7 @@ export abstract class Guard {
       return ok(await body());
     } catch (error) {
       this.report(error);
-      return err(toFailure?.(error) ?? new Failure(FailureCodes.unexpected, { cause: error }));
+      return fail(toFailure?.(error) ?? new Failure(FailureCodes.unexpected, { cause: error }));
     }
   }
 

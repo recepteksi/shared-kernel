@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const DART = ['shared_kernel', 'shared_kernel_flutter', 'shared_kernel_lints'];
+const DART = ['shared_kernel', 'shared_kernel_flutter', 'shared_kernel_lints', 'shared_kernel_secure_storage'];
 const JS = ['shared-kernel-js', 'eslint-plugin-shared-kernel'];
 const SEMVER = /^\d+\.\d+\.\d+$/;
 
@@ -15,6 +15,7 @@ const SEMVER = /^\d+\.\d+\.\d+$/;
 const places = [
   ...DART.map((name) => [`packages/${name}/pubspec.yaml`, /^version: (.+)$/m]),
   ['packages/shared_kernel_flutter/pubspec.yaml', /^ {2}shared_kernel: \^(.+)$/m],
+  ['packages/shared_kernel_secure_storage/pubspec.yaml', /^ {2}shared_kernel: \^(.+)$/m],
   ...JS.map((name) => [`packages/${name}/package.json`, /^ {2}"version": "(.+)",$/m]),
   ['packages/eslint-plugin-shared-kernel/index.js', /version: '(.+)' \}/],
 ];

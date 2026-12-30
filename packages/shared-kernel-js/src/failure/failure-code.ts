@@ -1,13 +1,26 @@
 import type { FailureKind } from './failure-kind.js';
 
-/** The exact thing that went wrong, as a stable word both the app and the server know. */
-export interface FailureCode {
-  /** The word on the wire and in the translation files, in `snake_case`. */
-  readonly value: string;
-  /** How a screen answers it. */
-  readonly kind: FailureKind;
-  /** The HTTP status that carries it, for a code a server sends. */
-  readonly httpStatus?: number;
+/** The exact thing that went wrong, as a stable word both the app and the server know. Make one with `failureCode`. */
+export class FailureCode {
+  constructor(
+    /** The word on the wire and in the translation files, in `snake_case`. */
+    readonly value: string,
+    /** How a screen answers it. */
+    readonly kind: FailureKind,
+    /** The HTTP status that carries it, for a code a server sends. */
+    readonly httpStatus?: number,
+  ) {
+    Object.freeze(this);
+  }
+
+  /** So that a log line or a JSON body says `not_found`, never `[object Object]`. */
+  toString(): string {
+    return this.value;
+  }
+
+  toJSON(): string {
+    return this.value;
+  }
 }
 
 /**
@@ -20,4 +33,4 @@ export interface FailureCode {
  * ```
  */
 export const failureCode = (value: string, kind: FailureKind, httpStatus?: number): FailureCode =>
-  Object.freeze(httpStatus === undefined ? { value, kind } : { value, kind, httpStatus });
+  new FailureCode(value, kind, httpStatus);

@@ -8,7 +8,10 @@ export const Patterns = {
   digitsOnly: /^\d+$/,
   hasUppercase: /[A-Z]/,
   hasDigit: /[0-9]/,
+  hasSymbol: /[^A-Za-z0-9]/,
   hexColor: /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/,
-  httpUrl: /^https?:\/\//,
+  opaqueHexColor: /^#[0-9a-fA-F]{6}$/,
+  sha256Hex: /^[0-9a-fA-F]{64}$/,
+  httpUrl: /^https?:\/\//i,
   uuid: /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/,
 } as const;

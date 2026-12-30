@@ -1,6 +1,6 @@
 import type { Failure } from '../failure/failure.js';
 import { deepEquals } from '../internal/deep-equality.js';
-import { err, ok, type Result } from '../result/result.js';
+import { fail, ok, type Result } from '../result/result.js';
 import type { Validator } from './validator.js';
 
 /**
@@ -21,7 +21,7 @@ export abstract class ValueObject<T> {
   protected static check<V, O>(value: V, validators: readonly Validator<V>[], make: () => O): Result<O> {
     for (const validate of validators) {
       const failure: Failure | null = validate(value);
-      if (failure !== null) return err(failure);
+      if (failure !== null) return fail(failure);
     }
     return ok(make());
   }

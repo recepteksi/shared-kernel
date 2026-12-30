@@ -30,7 +30,12 @@ const lines = (entries, fn) => Object.entries(entries).map(([k, v]) => fn(k, v))
 const dartClass = (name, doc, body) => `${doc.map((l) => `/// ${l}`.trimEnd()).join('\n')}\nabstract final class ${name} {\n${body}\n}\n`;
 const tsObject = (name, doc, body) => `/**\n * ${doc.join('\n * ')}\n */\nexport const ${name} = {\n${body}\n} as const;\n`;
 
+/** A pattern is its source, or `{ source, ignoreCase }`. */
+const sourceOf = (pattern) => pattern.source ?? pattern;
+
 const DOC = {
+  Radix: ['The base a number is written in.'],
+  UrlSchemes: ['What an address starts with.'],
   Chars: ['Characters and separators, named once.'],
   Numbers: ['Small numbers whose meaning is only their value.'],
   TimeUnits: ['How many of one unit of time fit in another.'],
@@ -46,7 +51,9 @@ const dart = {
   'constants/chars.dart': dartClass('Chars', DOC.Chars, lines(spec.chars, (k, v) => `${doc(`${v === '' ? 'No text at all' : shown(v, k)}.`)}  static const String ${k} = ${dartString(v)};\n`)),
   'constants/numbers.dart': dartClass('Numbers', DOC.Numbers, lines(spec.numbers, (k, v) => `${doc(`${v}.`)}  static const ${Number.isInteger(v) ? 'int' : 'double'} ${k} = ${v};\n`)),
   'constants/time_units.dart': dartClass('TimeUnits', DOC.TimeUnits, lines(spec.time, (k, v) => `${doc(`${v}.`)}  static const int ${k} = ${v};\n`)),
-  'constants/patterns.dart': dartClass('Patterns', ['Regular expressions more than one app needs.'], lines(spec.patterns, (k, v) => `${doc(`\`${v}\``)}  static final RegExp ${k} = RegExp(r'${v}');\n`)),
+  'constants/radix.dart': dartClass('Radix', DOC.Radix, lines(spec.radix, (k, v) => `${doc(`${v}.`)}  static const int ${k} = ${v};\n`)),
+  'constants/url_schemes.dart': dartClass('UrlSchemes', DOC.UrlSchemes, lines(spec.urlSchemes, (k, v) => `${doc(`\`${v}\``)}  static const String ${k} = '${v}';\n`)),
+  'constants/patterns.dart': dartClass('Patterns', ['Regular expressions more than one app needs.'], lines(spec.patterns, (k, v) => `${doc(`\`${sourceOf(v)}\``)}  static final RegExp ${k} = RegExp(r'${sourceOf(v)}'${v.ignoreCase ? ', caseSensitive: false' : ''});\n`)),
   'failure/failure_kind.dart': `/// What went wrong, in the few ways a screen can answer it.\n///\n/// Switch over it: a new kind is then a compile error wherever words are chosen.\nenum FailureKind {\n${lines(spec.failureKinds, (k, v) => `  /// ${v}\n  ${k},\n`)}}\n`,
   'failure/failure_codes.dart': `import 'package:shared_kernel/src/failure/failure_code.dart';\nimport 'package:shared_kernel/src/failure/failure_kind.dart';\n\n${dartClass('FailureCodes', ['The failure codes every app and server shares.', '', 'An app adds only what is its own, as a [FailureCode], in one file.'], `${lines(spec.failureCodes, (k, v) => `${doc(`\`${v.value}\`${v.status ? `, HTTP ${v.status}` : ''}.`)}  static const FailureCode ${k} = FailureCode('${v.value}', FailureKind.${v.kind}${v.status ? `, httpStatus: ${v.status}` : ''});\n`)}\n\n  /// Every shared code.\n  static const List<FailureCode> values = <FailureCode>[\n${Object.keys(spec.failureCodes).map((k) => `    ${k},`).join('\n')}\n  ];`)}`,
   'design/spacing.dart': dartClass('Spacing', DOC.Spacing, spec.spacing.map((n) => `${doc(`${n}.`)}  static const double s${n} = ${n};\n`).join('\n')),
@@ -62,7 +69,9 @@ const ts = {
   'constants/chars.ts': tsObject('Chars', DOC.Chars, lines(spec.chars, (k, v) => `  ${k}: ${tsString(v)} as string,`)),
   'constants/numbers.ts': tsObject('Numbers', DOC.Numbers, lines(spec.numbers, (k, v) => `  ${k}: ${v} as number,`)),
   'constants/time-units.ts': tsObject('TimeUnits', DOC.TimeUnits, lines(spec.time, (k, v) => `  ${k}: ${v},`)),
-  'constants/patterns.ts': tsObject('Patterns', ['Regular expressions more than one app needs. None carries the `g` flag, so none keeps state.'], lines(spec.patterns, (k, v) => `  ${k}: /${v.replace(/\//g, '\\/')}/,`)),
+  'constants/radix.ts': tsObject('Radix', DOC.Radix, lines(spec.radix, (k, v) => `  ${k}: ${v},`)),
+  'constants/url-schemes.ts': tsObject('UrlSchemes', DOC.UrlSchemes, lines(spec.urlSchemes, (k, v) => `  ${k}: '${v}' as string,`)),
+  'constants/patterns.ts': tsObject('Patterns', ['Regular expressions more than one app needs. None carries the `g` flag, so none keeps state.'], lines(spec.patterns, (k, v) => `  ${k}: /${sourceOf(v).replace(/\//g, '\\/')}/${v.ignoreCase ? 'i' : ''},`)),
   'failure/failure-kind.ts': `/**\n * What went wrong, in the few ways a screen can answer it.\n * Switch over it exhaustively: a new kind is then a type error wherever words are chosen.\n */\nexport const FailureKind = {\n${lines(spec.failureKinds, (k, v) => `  /** ${v} */\n  ${k}: '${k}',`)}\n} as const;\n\nexport type FailureKind = (typeof FailureKind)[keyof typeof FailureKind];\n`,
   'failure/failure-codes.ts': `import { failureCode } from './failure-code.js';\nimport { FailureKind } from './failure-kind.js';\n\n${tsObject('FailureCodes', ['The failure codes every app and server shares.', 'An app adds only what is its own, with `failureCode`, in one file.'], lines(spec.failureCodes, (k, v) => `  ${k}: failureCode('${v.value}', FailureKind.${v.kind}${v.status ? `, ${v.status}` : ''}),`))}`,
   'design/spacing.ts': tsObject('Spacing', DOC.Spacing, spec.spacing.map((n) => `  s${n}: ${n},`).join('\n')),
@@ -77,9 +86,9 @@ const ts = {
 // The lint rules read the same lists, so they never disagree with the library.
 const charsForLint = Object.fromEntries(Object.entries(spec.chars).map(([k, v]) => [v, k]));
 const codesForLint = Object.fromEntries(Object.entries(spec.failureCodes).map(([k, v]) => [v.value, k]));
-const kernelTypes = ['Chars', 'Numbers', 'TimeUnits', 'Patterns', 'Result', 'Failure', 'FailureKind', 'FailureCode', 'FailureCodes', 'Entity', 'ValueObject', 'Validator', 'ReadModel', 'UseCase', 'Guard', 'Repository', 'Service', 'Mapper', 'RequestMapper', 'KeyValueStore', 'SecureStore', 'Logger', 'Clock', 'Spacing', 'Radii', 'TextSizes', 'Opacities', 'Motion', 'Breakpoints', 'NeutralColors'];
+const kernelTypes = ['Chars', 'Numbers', 'TimeUnits', 'Patterns', 'Radix', 'UrlSchemes', 'Result', 'Failure', 'FailureKind', 'FailureCode', 'FailureCodes', 'Entity', 'ValueObject', 'Validator', 'ReadModel', 'UseCase', 'Guard', 'Repository', 'Service', 'Mapper', 'RequestMapper', 'KeyValueStore', 'SecureStore', 'Logger', 'Clock', 'Spacing', 'Radii', 'TextSizes', 'Opacities', 'Motion', 'Breakpoints', 'NeutralColors'];
 // The names the same things had before the kernel: a second copy under an old name is still a second copy.
-const oldNames = { BaseEntity: 'Entity', BaseValueObject: 'ValueObject', BaseValueValidator: 'Validator', BaseReadModel: 'ReadModel', BaseRepository: 'Repository', BaseService: 'Service', BaseGuard: 'Guard', BaseUseCase: 'UseCase', BaseMapper: 'Mapper', BaseStorage: 'KeyValueStore', KeyValueStoreInterface: 'KeyValueStore', CharConstants: 'Chars', ValueConstants: 'Numbers', TimeConstants: 'TimeUnits', RegexConstants: 'Patterns', FailureMessageKey: 'FailureCodes', AppSpacing: 'Spacing', AppRadii: 'Radii' };
+const oldNames = { BaseEntity: 'Entity', BaseValueObject: 'ValueObject', BaseValueValidator: 'Validator', BaseReadModel: 'ReadModel', BaseRepository: 'Repository', BaseService: 'Service', BaseGuard: 'Guard', BaseUseCase: 'UseCase', BaseMapper: 'Mapper', BaseStorage: 'KeyValueStore', KeyValueStoreInterface: 'KeyValueStore', CharConstants: 'Chars', ValueConstants: 'Numbers', TimeConstants: 'TimeUnits', RegexConstants: 'Patterns', RadixConstants: 'Radix', UrlConstants: 'UrlSchemes', SecureKeyValueStoreInterface: 'SecureStore', FailureMessageKey: 'FailureCodes', AppSpacing: 'Spacing', AppRadii: 'Radii' };
 const known = { ...Object.fromEntries(kernelTypes.map((n) => [n, n])), ...oldNames };
 
 const files = [

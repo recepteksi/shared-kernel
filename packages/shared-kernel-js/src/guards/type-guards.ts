@@ -9,7 +9,12 @@ export const isBoolean = (value: unknown): value is boolean => typeof value === 
 /** A number that is neither `NaN` nor infinite. */
 export const isFiniteNumber = (value: unknown): value is number => Number.isFinite(value);
 
-export const isList = (value: unknown): value is readonly unknown[] => Array.isArray(value);
+/** A list; of what, only when the caller knew already. */
+export function isList<T>(value: readonly T[] | null | undefined): value is readonly T[];
+export function isList(value: unknown): value is readonly unknown[];
+export function isList(value: unknown): value is readonly unknown[] {
+  return Array.isArray(value);
+}
 
 export const isNonEmptyString = (value: unknown): value is string => isString(value) && value.length > 0;
 

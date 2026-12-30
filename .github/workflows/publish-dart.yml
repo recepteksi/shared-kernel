@@ -31,8 +31,8 @@ jobs:
           version="${GITHUB_REF_NAME##*-v}"
           is_out() { curl -sf "https://pub.dev/api/packages/$1/versions/$2" >/dev/null; }
           if is_out "$package" "$version"; then echo "::notice::$package $version is out already"; exit 0; fi
-          # The Flutter package needs this version of the kernel to exist first.
-          if [ "$package" = shared_kernel_flutter ]; then
+          # The adapter packages need this version of the kernel to exist first.
+          if [ "$package" = shared_kernel_flutter ] || [ "$package" = shared_kernel_secure_storage ]; then
             for _ in $(seq 10); do is_out shared_kernel "$version" && break; sleep 30; done
             is_out shared_kernel "$version"
           fi
