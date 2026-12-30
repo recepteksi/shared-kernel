@@ -18,7 +18,6 @@ export default tseslint.config(
       'shared-kernel/failure-codes-in-one-place': 'off',
     },
   },
-  { files: ['packages/shared-kernel-js/src/base/guard.ts'], rules: { 'shared-kernel/catch-only-in-guard': 'off' } },
   // Building blocks are meant to be extended, so an empty subclass says what it is.
   { rules: { '@typescript-eslint/no-extraneous-class': 'off', '@typescript-eslint/no-invalid-void-type': 'off', eqeqeq: 'error' } },
 );

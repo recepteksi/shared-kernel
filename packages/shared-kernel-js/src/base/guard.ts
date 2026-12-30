@@ -1,11 +1,9 @@
 import { Failure } from '../failure/failure.js';
 import { FailureCodes } from '../failure/failure-codes.js';
 import { messageOf } from '../internal/message-of.js';
-import type { Logger } from '../logging/logger.js';
-import { SilentLogger } from '../logging/silent-logger.js';
-import { fail } from '../result/fail.js';
-import { ok } from '../result/ok.js';
-import type { Result } from '../result/result.js';
+import type { Logger } from '../ports/logger.js';
+import { SilentLogger } from '../ports/silent-logger.js';
+import { fail, ok, type Result } from '../result/result.js';
 
 /**
  * The one place an app catches an error. Everything else writes the happy path and hands it over:

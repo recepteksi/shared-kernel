@@ -2,7 +2,7 @@
 
 ## 0.1.2
 
-- Config `strict`: `recommended`, `one-type-per-file`, `catch-only-in-guard` and at most 300 lines a file. `recommended` is as it was.
+- Config `strict`: `recommended`, one class per file and at most 300 lines a file. `recommended` is as it was.
 - `no-local-kernel-type` knows `PropsEquality`, `ServerMessage`, `JsonFields`, `LogLevel` and `InMemoryKeyValueStore` too.
 
 ## 0.1.1

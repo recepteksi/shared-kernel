@@ -1,7 +1,5 @@
-import { catchOnlyInGuard } from './lib/rules/catch-only-in-guard.js';
 import { failureCodesInOnePlace } from './lib/rules/failure-codes-in-one-place.js';
 import { noLocalKernelType } from './lib/rules/no-local-kernel-type.js';
-import { oneTypePerFile } from './lib/rules/one-type-per-file.js';
 import { useKernelChars } from './lib/rules/use-kernel-chars.js';
 
 const plugin = {
@@ -10,8 +8,6 @@ const plugin = {
     'use-kernel-chars': useKernelChars,
     'no-local-kernel-type': noLocalKernelType,
     'failure-codes-in-one-place': failureCodesInOnePlace,
-    'one-type-per-file': oneTypePerFile,
-    'catch-only-in-guard': catchOnlyInGuard,
   },
   configs: {},
 };
@@ -32,8 +28,8 @@ plugin.configs.strict = {
   plugins: { 'shared-kernel': plugin },
   rules: {
     ...plugin.configs.recommended.rules,
-    'shared-kernel/one-type-per-file': 'error',
-    'shared-kernel/catch-only-in-guard': 'error',
+    // Small types beside the code that uses them are how TypeScript is written, so only classes are counted.
+    'max-classes-per-file': ['error', 1],
     'max-lines': ['error', { max: 300 }],
   },
 };

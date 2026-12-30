@@ -1,9 +1,7 @@
 import { Repository } from '../base/repository.js';
-import type { Logger } from '../logging/logger.js';
-import { ok } from '../result/ok.js';
-import type { Result } from '../result/result.js';
-import type { KeyValueStore } from './key-value-store.js';
-import type { SecureStore } from './secure-store.js';
+import type { Logger } from './logger.js';
+import { ok, type Result } from '../result/result.js';
+import type { KeyValueStore, SecureStore } from './key-value-store.js';
 import { readFailed, writeFailed } from './storage-failures.js';
 
 const ALGORITHM = 'AES-GCM';

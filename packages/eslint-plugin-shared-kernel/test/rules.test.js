@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import tsParser from '@typescript-eslint/parser';
-import { RuleTester } from 'eslint';
+import { Linter, RuleTester } from 'eslint';
 import plugin from '../index.js';
 
 RuleTester.describe = describe;
@@ -69,28 +69,16 @@ describe('the plugin', () => {
   });
 });
 
-tester.run('one-type-per-file', plugin.rules['one-type-per-file'], {
-  valid: [
-    'export class A {} interface Hidden { a: string }',
-    'export interface A { a: string } export const make = (): A => ({ a: "" });',
-    'export const Kind = { a: 1 } as const; export type Kind = (typeof Kind)[keyof typeof Kind];',
-    'export interface A { a: string } export class A {}',
-    { code: 'export interface CardProps { a: string } export type Card = CardProps;', options: [{ ignore: 'Props$' }] },
-  ],
-  invalid: [
-    { code: 'export interface A { a: string } export class B {}', errors: [{ messageId: 'shared', data: { name: 'B', first: 'A' } }] },
-    { code: 'export type A = string; export type B = string; export default class C {}', errors: [{ messageId: 'shared' }, { messageId: 'shared' }] },
-  ],
-});
-
-tester.run('catch-only-in-guard', plugin.rules['catch-only-in-guard'], {
-  valid: ['try { a(); } finally { b(); }'],
-  invalid: [{ code: 'try { a(); } catch { b(); }', errors: [{ messageId: 'caught' }] }],
-});
-
 describe('strict', () => {
-  it('has every rule, those of recommended included', () => {
-    const { rules } = plugin.configs.strict;
-    for (const name of Object.keys(plugin.rules)) assert.equal(rules[`shared-kernel/${name}`], 'error', name);
+  const problemsIn = (code) => new Linter().verify(code, [{ ...plugin.configs.strict, files: ['**/*.js'] }], 'a.js').map(({ ruleId }) => ruleId);
+
+  it('has the rules of recommended', () => {
+    for (const [name, level] of Object.entries(plugin.configs.recommended.rules)) assert.equal(plugin.configs.strict.rules[name], level, name);
+  });
+
+  it('refuses a second class in a file, and a file of more than 300 lines', () => {
+    assert.deepEqual(problemsIn('class A {}\nclass B {}'), ['max-classes-per-file']);
+    assert.deepEqual(problemsIn('a();\n'.repeat(301)), ['max-lines']);
+    assert.deepEqual(problemsIn('class A {}\ntry { a(); } catch { b(); }'), []);
   });
 });

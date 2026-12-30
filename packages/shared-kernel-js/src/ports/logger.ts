@@ -1,5 +1,12 @@
-import type { LogDetails } from './log-details.js';
-import { LogLevel } from './log-level.js';
+/** How much a log line matters. */
+export const LogLevel = { debug: 'debug', info: 'info', warning: 'warning', error: 'error' } as const;
+
+export type LogLevel = (typeof LogLevel)[keyof typeof LogLevel];
+
+export interface LogDetails {
+  readonly error?: unknown;
+  readonly [key: string]: unknown;
+}
 
 /** Where an app writes what happened. Implement `log`; the rest come with it. */
 export abstract class Logger {

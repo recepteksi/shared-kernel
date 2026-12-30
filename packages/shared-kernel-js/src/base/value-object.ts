@@ -1,8 +1,6 @@
 import type { Failure } from '../failure/failure.js';
 import { deepEquals } from '../internal/deep-equality.js';
-import { fail } from '../result/fail.js';
-import { ok } from '../result/ok.js';
-import type { Result } from '../result/result.js';
+import { fail, ok, type Result } from '../result/result.js';
 import type { Validator } from './validator.js';
 
 /**

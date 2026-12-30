@@ -4,7 +4,6 @@
 
 - `guard` keeps its promise when `toFailure` throws too: the answer is `unexpected`, and both throws are logged.
 - Two different regular expressions, URLs or other objects that hide what they hold are no longer equal inside a value object or a read model.
-- Each type has a file of its own. Nothing to change in an app.
 
 ## 0.1.1
 

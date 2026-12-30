@@ -1,10 +1,15 @@
 import { Repository } from '../base/repository.js';
-import type { Logger } from '../logging/logger.js';
+import type { Logger } from './logger.js';
 import type { Result } from '../result/result.js';
 import type { KeyValueStore } from './key-value-store.js';
 import { readFailed, writeFailed } from './storage-failures.js';
-import type { WebStorageLike } from './web-storage-like.js';
 
+/** `localStorage`, `sessionStorage`, or anything shaped like them. */
+export interface WebStorageLike {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
+  removeItem(key: string): void;
+}
 
 /**
  * The browser's storage. It can be full, or switched off, so every call can fail.

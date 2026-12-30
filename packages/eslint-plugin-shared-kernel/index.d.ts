@@ -1,6 +1,6 @@
 import type { ESLint, Linter, Rule } from 'eslint';
 
-type RuleName = 'use-kernel-chars' | 'no-local-kernel-type' | 'failure-codes-in-one-place' | 'one-type-per-file' | 'catch-only-in-guard';
+type RuleName = 'use-kernel-chars' | 'no-local-kernel-type' | 'failure-codes-in-one-place';
 
 declare const plugin: ESLint.Plugin & {
   readonly rules: Readonly<Record<RuleName, Rule.RuleModule>>;

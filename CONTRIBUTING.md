@@ -27,8 +27,13 @@ Never edit a file that starts with `GENERATED`. CI compares them with the spec.
 Dart and TypeScript keep the same names and the same behaviour. A change to one comes with the change to the other, or
 with a sentence in the pull request saying why the other has no use for it.
 
-One public type per file, named after it. Errors are caught only by `Guard`. A file stays under 300 lines. The library's own
-lint rules check these here too.
+How code is written follows its language, and the library's own lint rules check it here too:
+
+| | Dart | TypeScript |
+|---|---|---|
+| Per file | One public type, named after it; a sealed type may keep its cases | One class; small types stay beside the code that uses them |
+| Errors | Caught only by `Guard` | `Guard` for work that can fail; `catch` where the language needs it |
+| Length | 300 lines | 300 lines |
 
 Public members are documented. A bug fix comes with the test that would have caught it.
 
