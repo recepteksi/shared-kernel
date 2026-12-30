@@ -6,12 +6,16 @@ final class _Task extends Entity<String> {
   @override
   final String id;
   final String title;
+  @override
+  List<Object?> get props => [id, title];
 }
 
 final class _Person extends Entity<String> {
   const _Person(this.id);
   @override
   final String id;
+  @override
+  List<Object?> get props => [id];
 }
 
 final class _Email extends ValueObject<String> {
@@ -54,11 +58,17 @@ final class _Sync extends Service {
 
 void main() {
   test('an entity is the same one whatever else changed', () {
-    expect(const _Task('1', 'Buy milk'), const _Task('1', 'Buy bread'));
-    expect(const _Task('1', 'a').hashCode, const _Task('1', 'b').hashCode);
-    expect(const _Task('1', 'a'), isNot(const _Task('2', 'a')));
-    expect(const _Task('1', 'a') == const _Person('1'), isFalse);
-    expect('${const _Person('1')}', '_Person(1)');
+    expect(const _Task('1', 'Buy milk').isSameAs(const _Task('1', 'Buy bread')), isTrue);
+    expect(const _Task('1', 'a').isSameAs(const _Task('2', 'a')), isFalse);
+    expect(const _Task('1', 'a').isSameAs(const _Person('1')), isFalse);
+    expect(const _Task('1', 'a').isSameAs(null), isFalse);
+  });
+
+  test('an entity that changed is not equal, so a screen draws it again', () {
+    expect(const _Task('1', 'Buy milk'), isNot(const _Task('1', 'Buy bread')));
+    expect(_Task('1', 'a'.trim()), const _Task('1', 'a'));
+    expect(_Task('1', 'a'.trim()).hashCode, const _Task('1', 'a').hashCode);
+    expect('${const _Task('1', 'a')}', '_Task(1, a)');
   });
 
   test('a value object reports the first rule it breaks', () {
@@ -101,6 +111,14 @@ void main() {
           (await const _Notes().load(() => throw const FormatException(), toFailure: name)).failureOrNull;
       expect((await failing((_) => const Failure(FailureCodes.network)))?.code, FailureCodes.network);
       expect((await failing((_) => null))?.code, FailureCodes.unexpected);
+    });
+
+    test('writes to the app\'s logger when it has none of its own', () async {
+      final log = _Lines();
+      Logger.app = log;
+      addTearDown(() => Logger.app = const SilentLogger());
+      await const _Notes().loadOr(() => throw StateError('x'));
+      expect(log.lines, hasLength(1));
     });
 
     test('can fall back instead', () async {

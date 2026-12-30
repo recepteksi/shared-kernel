@@ -137,5 +137,4 @@ export const kernelTypeNames = new Map([
   ['SecureKeyValueStoreInterface', 'SecureStore'],
   ['FailureMessageKey', 'FailureCodes'],
   ['AppSpacing', 'Spacing'],
-  ['AppRadii', 'Radii'],
 ]);

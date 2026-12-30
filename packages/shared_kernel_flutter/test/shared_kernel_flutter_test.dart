@@ -28,6 +28,8 @@ final class _Broken extends Fake implements SharedPreferencesAsync {
   Future<void> setString(String key, String value) => throw StateError('disk');
   @override
   Future<void> remove(String key) => throw StateError('disk');
+  @override
+  Future<Set<String>> getKeys({Set<String>? allowList}) => throw StateError('disk');
 }
 
 void main() {
@@ -92,6 +94,8 @@ void main() {
       expect(await store.read('a'), const Ok<String?>(null));
       await store.write('a', '1');
       expect(await store.read('a'), const Ok<String?>('1'));
+      await store.write('b', '2');
+      expect((await store.keys('a')).requireValue, ['a']);
       await store.remove('a');
       expect(await store.read('a'), const Ok<String?>(null));
     });
@@ -101,6 +105,7 @@ void main() {
       expect((await store.read('a')).failureOrNull?.code, FailureCodes.storageRead);
       expect((await store.write('a', '1')).failureOrNull?.code, FailureCodes.storageWrite);
       expect((await store.remove('a')).failureOrNull?.code, FailureCodes.storageWrite);
+      expect((await store.keys()).failureOrNull?.code, FailureCodes.storageRead);
     });
   });
 

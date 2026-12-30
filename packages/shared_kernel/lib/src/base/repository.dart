@@ -3,9 +3,11 @@ import 'package:shared_kernel/src/ports/logger.dart';
 
 /// Data kept or fetched for the domain. Its callers get a `Result`, never a throw.
 abstract class Repository with Guard {
-  /// Reports throws to [logger].
-  const Repository({this.logger = const SilentLogger()});
+  /// Reports throws to [logger], or to `Logger.app`.
+  const Repository({Logger? logger}) : _logger = logger;
+
+  final Logger? _logger;
 
   @override
-  final Logger logger;
+  Logger get logger => _logger ?? Logger.app;
 }

@@ -3,9 +3,11 @@ import 'package:shared_kernel/src/ports/logger.dart';
 
 /// Work done for the domain: the device, a download, an update. Its callers get a `Result`, never a throw.
 abstract class Service with Guard {
-  /// Reports throws to [logger].
-  const Service({this.logger = const SilentLogger()});
+  /// Reports throws to [logger], or to `Logger.app`.
+  const Service({Logger? logger}) : _logger = logger;
+
+  final Logger? _logger;
 
   @override
-  final Logger logger;
+  Logger get logger => _logger ?? Logger.app;
 }

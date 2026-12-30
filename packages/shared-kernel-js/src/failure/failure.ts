@@ -16,18 +16,19 @@ export interface FailureDetails {
 }
 
 const BY_STATUS: Readonly<Record<number, FailureCode>> = {
+  400: FailureCodes.validation,
   401: FailureCodes.unauthorized,
   403: FailureCodes.forbidden,
   404: FailureCodes.notFound,
   408: FailureCodes.timeout,
   409: FailureCodes.conflict,
   410: FailureCodes.notFound,
+  422: FailureCodes.validation,
   429: FailureCodes.tooManyRequests,
   502: FailureCodes.badResponse,
   503: FailureCodes.unavailable,
   504: FailureCodes.timeout,
 };
-const FIRST_CLIENT_ERROR = 400;
 const FIRST_SERVER_ERROR = 500;
 
 /**
@@ -54,12 +55,14 @@ export class Failure {
     this.params = details.params ?? {};
   }
 
-  /** The failure an HTTP status stands for, when the server sent no code of its own. */
+  /**
+   * The failure an HTTP status stands for, when the server sent no code of its own. Only 400 and 422 blame what was sent;
+   * a 4xx nobody expected, such as one from a proxy, is unexpected.
+   */
   static fromHttpStatus(status: number, details: FailureDetails = {}): Failure {
     const known = BY_STATUS[status];
     if (known !== undefined) return new Failure(known, details);
     if (status >= FIRST_SERVER_ERROR) return new Failure(FailureCodes.server, details);
-    if (status >= FIRST_CLIENT_ERROR) return new Failure(FailureCodes.validation, details);
     return new Failure(FailureCodes.unexpected, details);
   }
 

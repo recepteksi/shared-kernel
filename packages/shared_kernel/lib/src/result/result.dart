@@ -33,6 +33,18 @@ sealed class Result<T> {
   /// The failure, or `null` when it worked.
   Failure? get failureOrNull;
 
+  /// The value, where an error was already ruled out. Throws a [StateError] on a failure, which is a bug in the caller.
+  ///
+  /// ```dart
+  /// if (orders.isErr) return emit(OrdersFailed(orders.requireFailure));
+  /// show(orders.requireValue);
+  /// ```
+  T get requireValue => fold((failure) => throw StateError('Asked for the value of $failure'), (value) => value);
+
+  /// The failure, where success was already ruled out. Throws a [StateError] on a value.
+  Failure get requireFailure =>
+      fold((failure) => failure, (value) => throw StateError('Asked for the failure of Ok($value)'));
+
   /// One answer from either side.
   R fold<R>(R Function(Failure failure) onErr, R Function(T value) onOk);
 

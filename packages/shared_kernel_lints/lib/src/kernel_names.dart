@@ -137,5 +137,4 @@ const Map<String, String> kernelTypeNames = <String, String>{
   'SecureKeyValueStoreInterface': 'SecureStore',
   'FailureMessageKey': 'FailureCodes',
   'AppSpacing': 'Spacing',
-  'AppRadii': 'Radii',
 };

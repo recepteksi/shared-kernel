@@ -12,6 +12,8 @@ void main() {
     final store = InMemoryKeyValueStore({'a': '1'});
     expect(await store.read('a'), const Ok<String?>('1'));
     await store.write('b', '2');
+    expect(await store.keys('b'), isA<Ok<List<String>>>().having((ok) => ok.value, 'value', ['b']));
+    expect((await store.keys()).requireValue, ['a', 'b']);
     await store.remove('a');
     await store.remove('never there');
     expect(await store.read('a'), const Ok<String?>(null));

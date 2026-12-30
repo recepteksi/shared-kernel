@@ -11,8 +11,8 @@ import 'package:shared_kernel/src/result/result.dart';
 ///
 /// Every throw is logged with its stack, so nothing fails in silence.
 mixin Guard {
-  /// Where throws are reported.
-  Logger get logger;
+  /// Where throws are reported: the app's logger, unless a class has its own.
+  Logger get logger => Logger.app;
 
   /// [body]'s value, or the failure [toFailure] makes of what it threw.
   ///

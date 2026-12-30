@@ -102,6 +102,11 @@ abstract final class FailureCodes {
   /// `unexpected`, HTTP 500.
   static const FailureCode unexpected = FailureCode('unexpected', FailureKind.unexpected, httpStatus: 500);
 
+  /// The shared code a server or a file calls [value]; null when it is none of them.
+  static FailureCode? named(String? value) => _byValue[value];
+
+  static final Map<String, FailureCode> _byValue = {for (final code in values) code.value: code};
+
   /// Every shared code.
   static const List<FailureCode> values = <FailureCode>[
     network,
