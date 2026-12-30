@@ -1,15 +1,15 @@
-# eslint-plugin-shared-kernel
+# @shared-kernel/eslint-plugin
 
-ESLint rules that keep an app on [`shared-kernel`](https://www.npmjs.com/package/shared-kernel). ESLint 9 or later, flat
+ESLint rules that keep an app on [`@shared-kernel/core`](https://www.npmjs.com/package/@shared-kernel/core). ESLint 9 or later, flat
 config.
 
 ```sh
-npm install --save-dev eslint-plugin-shared-kernel
+npm install --save-dev @shared-kernel/eslint-plugin
 ```
 
 ```js
 // eslint.config.js
-import sharedKernel from 'eslint-plugin-shared-kernel';
+import sharedKernel from '@shared-kernel/eslint-plugin';
 
 export default [sharedKernel.configs.recommended];
 ```

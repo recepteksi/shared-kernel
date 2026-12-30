@@ -1,4 +1,4 @@
-# shared-kernel
+# @shared-kernel/core
 
 The small core every app shares, so no app writes it again. No dependencies. ESM and CommonJS, for Node, the web and React
 Native.
@@ -15,13 +15,13 @@ Native.
 ## Install
 
 ```sh
-npm install shared-kernel
+npm install @shared-kernel/core
 ```
 
 ## Use
 
 ```ts
-import { Failure, FailureCodes, Repository, type Result } from 'shared-kernel';
+import { Failure, FailureCodes, Repository, type Result } from '@shared-kernel/core';
 
 class NoteRepository extends Repository {
   // Write the happy path. A throw becomes a failure, and is logged.
@@ -46,5 +46,5 @@ export const AppFailureCodes = {
 } as const;
 ```
 
-[`eslint-plugin-shared-kernel`](https://www.npmjs.com/package/eslint-plugin-shared-kernel) refuses a second copy.
+[`@shared-kernel/eslint-plugin`](https://www.npmjs.com/package/@shared-kernel/eslint-plugin) refuses a second copy.
 [`shared_kernel`](https://pub.dev/packages/shared_kernel) is the same library in Dart, generated from the same list.

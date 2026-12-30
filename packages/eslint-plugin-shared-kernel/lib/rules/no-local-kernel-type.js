@@ -6,7 +6,7 @@ export const noLocalKernelType = {
   meta: {
     type: 'problem',
     docs: { description: 'Refuse a second declaration of something shared-kernel already has.', url: DOCS },
-    messages: { alreadyThere: '`{{found}}` is `{{name}}` in shared-kernel. Import it; if it lacks something, add that there.' },
+    messages: { alreadyThere: '`{{found}}` is `{{name}}` in @shared-kernel/core. Import it; if it lacks something, add that there.' },
     schema: [],
   },
   create(context) {

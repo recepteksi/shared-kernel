@@ -11,8 +11,8 @@ changed only on purpose. This one holds what each new app would otherwise write 
 | [`shared_kernel_flutter`](packages/shared_kernel_flutter) | Flutter | Brand palette, Material theme, `shared_preferences` store, logger |
 | [`shared_kernel_secure_storage`](packages/shared_kernel_secure_storage) | Flutter | The encrypted store: Keychain and Keystore |
 | [`shared_kernel_lints`](packages/shared_kernel_lints) | Dart, Flutter | Analyzer rules that refuse a second copy |
-| [`shared-kernel`](packages/shared-kernel-js) | Node, web, React Native | The TypeScript twin of `shared_kernel` |
-| [`eslint-plugin-shared-kernel`](packages/eslint-plugin-shared-kernel) | ESLint 9 and later | The same rules for TypeScript |
+| [`@shared-kernel/core`](packages/shared-kernel-js) | Node, web, React Native | The TypeScript twin of `shared_kernel` |
+| [`@shared-kernel/eslint-plugin`](packages/eslint-plugin-shared-kernel) | ESLint 9 and later | The same rules for TypeScript |
 
 ## One spec, two languages
 

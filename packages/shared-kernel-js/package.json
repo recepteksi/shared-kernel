@@ -1,5 +1,5 @@
 {
-  "name": "shared-kernel",
+  "name": "@shared-kernel/core",
   "version": "0.1.0",
   "description": "The small core every app shares. Results, failures with one list of codes, entities, value objects, storage and logging ports, design tokens. No dependencies.",
   "keywords": ["result", "ddd", "clean-architecture", "value-object", "design-tokens", "typescript"],
@@ -20,6 +20,7 @@
     "./package.json": "./package.json"
   },
   "files": ["dist", "CHANGELOG.md"],
+  "publishConfig": { "access": "public" },
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node ../../tool/build-js.mjs",

@@ -3,7 +3,7 @@ import { noLocalKernelType } from './lib/rules/no-local-kernel-type.js';
 import { useKernelChars } from './lib/rules/use-kernel-chars.js';
 
 const plugin = {
-  meta: { name: 'eslint-plugin-shared-kernel', version: '0.1.0' },
+  meta: { name: '@shared-kernel/eslint-plugin', version: '0.1.0' },
   rules: {
     'use-kernel-chars': useKernelChars,
     'no-local-kernel-type': noLocalKernelType,

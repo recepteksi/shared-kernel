@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { describe, it } from 'node:test';
-import * as kernel from 'shared-kernel';
+import * as kernel from '@shared-kernel/core';
 
 const {
   Chars, EncryptedStore, Entity, Failure, FailureCodes, FailureKind, FixedClock, InMemoryKeyValueStore, Logger, LogLevel, NeutralColors,
@@ -246,7 +246,7 @@ describe('guards, colours and values', () => {
   it('names sizes by their number', () => assert.deepEqual([Spacing.s8, Chars.empty], [8, '']));
 
   it('is the same library through require', () => {
-    const required = createRequire(import.meta.url)('shared-kernel');
+    const required = createRequire(import.meta.url)('@shared-kernel/core');
     assert.deepEqual(Object.keys(required).sort(), Object.keys(kernel).sort());
   });
 });

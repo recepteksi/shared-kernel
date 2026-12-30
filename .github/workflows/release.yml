@@ -6,6 +6,9 @@ name: Release
 # workflow_dispatch does, so this tags the commit and then dispatches the publishing workflows on those tags. No secret is
 # kept anywhere: both registries trust this repository's short-lived identity (OIDC).
 
+# RELEASES is a repository variable. It stays off until the owner has published each package once by hand and switched
+# trusted publishing on: neither registry lets a workflow create a package.
+
 on:
   push:
     branches: [main]
@@ -24,6 +27,7 @@ jobs:
   tag:
     name: Tag and publish
     needs: verify
+    if: vars.RELEASES == 'on'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

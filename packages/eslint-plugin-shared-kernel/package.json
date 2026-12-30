@@ -1,5 +1,5 @@
 {
-  "name": "eslint-plugin-shared-kernel",
+  "name": "@shared-kernel/eslint-plugin",
   "version": "0.1.0",
   "description": "ESLint rules that keep an app on shared-kernel: no second copy of its characters, types or failure codes.",
   "keywords": ["eslint", "eslintplugin", "eslint-plugin", "shared-kernel", "architecture", "ddd"],
@@ -16,6 +16,7 @@
     "./package.json": "./package.json"
   },
   "files": ["index.js", "index.d.ts", "lib", "CHANGELOG.md"],
+  "publishConfig": { "access": "public" },
   "engines": { "node": ">=20" },
   "peerDependencies": { "eslint": ">=9" },
   "scripts": {

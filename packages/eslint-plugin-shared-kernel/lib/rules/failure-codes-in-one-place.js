@@ -8,7 +8,7 @@ export const failureCodesInOnePlace = {
     type: 'problem',
     docs: { description: "Keep an app's own failure codes in one file, and refuse one shared-kernel already has.", url: DOCS },
     messages: {
-      shared: "'{{value}}' is `FailureCodes.{{name}}` in shared-kernel.",
+      shared: "'{{value}}' is `FailureCodes.{{name}}` in @shared-kernel/core.",
       elsewhere: 'Declare failure codes in {{file}} only. If another app could use this one, add it to shared-kernel.',
     },
     schema: [{ type: 'object', properties: { file: { type: 'string' } }, additionalProperties: false }],

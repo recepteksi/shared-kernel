@@ -12,8 +12,8 @@
   "scripts": {
     "generate": "node tool/generate.mjs",
     "lint": "eslint .",
-    "build": "npm run build -w shared-kernel",
-    "typecheck": "npm run typecheck -w shared-kernel",
+    "build": "npm run build -w @shared-kernel/core",
+    "typecheck": "npm run typecheck -w @shared-kernel/core",
     "test": "npm test --workspaces",
     "check:pack": "npm run check:pack --workspaces",
     "check:dart": "dart format -o none --set-exit-if-changed packages && dart analyze --fatal-infos packages",

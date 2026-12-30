@@ -30,8 +30,8 @@ const isGrammar = (node) => {
 export const useKernelChars = {
   meta: {
     type: 'suggestion',
-    docs: { description: 'Use `Chars` from shared-kernel instead of writing a character or separator again.', url: DOCS },
-    messages: { useChars: 'Write `Chars.{{name}}` from shared-kernel instead of this literal.' },
+    docs: { description: 'Use `Chars` from @shared-kernel/core instead of writing a character or separator again.', url: DOCS },
+    messages: { useChars: 'Write `Chars.{{name}}` from @shared-kernel/core instead of this literal.' },
     schema: [
       {
         type: 'object',

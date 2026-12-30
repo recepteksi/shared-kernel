@@ -7,7 +7,7 @@
 | Does the kernel have it already? | Import it. The lint rules refuse a second copy. |
 | Do two apps need it, or would the next one? | Add it here, then use it from here. |
 | Does it name one app's business (a recipe, a warehouse, a prayer time)? | It stays in that app. |
-| Does it need a new dependency? | Not in `shared_kernel` or `shared-kernel`: they have none worth naming. Make an adapter package. |
+| Does it need a new dependency? | Not in `shared_kernel` or `@shared-kernel/core`: they have none worth naming. Make an adapter package. |
 
 An app's own failure codes are built with the kernel's `FailureCode`, in one file whose name ends in `failure_codes`
 (`failure-codes` in TypeScript). An app's own storage, logger or clock implements the kernel's port.

@@ -11,7 +11,7 @@ const tester = new RuleTester({ languageOptions: { parser: tsParser, parserOptio
 
 tester.run('use-kernel-chars', plugin.rules['use-kernel-chars'], {
   valid: [
-    "import x from '.'; import { Chars } from 'shared-kernel'; const a = Chars.empty;",
+    "import x from '.'; import { Chars } from '@shared-kernel/core'; const a = Chars.empty;",
     "'use strict'; const name = 'Recipe';",
     "const offset = '0';",
     "type Sign = '+' | '-';",
@@ -31,10 +31,10 @@ tester.run('use-kernel-chars', plugin.rules['use-kernel-chars'], {
 
 tester.run('no-local-kernel-type', plugin.rules['no-local-kernel-type'], {
   valid: [
-    "import { Result } from 'shared-kernel'; export type RecipeResult = Result<Recipe>;",
+    "import { Result } from '@shared-kernel/core'; export type RecipeResult = Result<Recipe>;",
     'class RecipeEntity extends Entity {}',
     'function load() { const Result = 1; return Result; }',
-    "export { Failure } from 'shared-kernel';",
+    "export { Failure } from '@shared-kernel/core';",
   ],
   invalid: [
     { code: 'export type Result<T> = { ok: true; value: T };', errors: [{ messageId: 'alreadyThere' }] },

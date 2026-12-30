@@ -55,4 +55,4 @@ A failure holds no sentence to show. The words live in your translations, under 
 
 [`shared_kernel_flutter`](https://pub.dev/packages/shared_kernel_flutter) has a palette, a theme and a store.
 [`shared_kernel_lints`](https://pub.dev/packages/shared_kernel_lints) refuses a second copy.
-[`shared-kernel`](https://www.npmjs.com/package/shared-kernel) is the same library in TypeScript, generated from the same list.
+[`@shared-kernel/core`](https://www.npmjs.com/package/@shared-kernel/core) is the same library in TypeScript, generated from the same list.
