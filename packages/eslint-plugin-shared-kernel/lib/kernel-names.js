@@ -2,7 +2,6 @@
 
 /** What each reserved character is called in `Chars`. */
 export const charNames = new Map([
-  ['0', 'zeroDigit'],
   ['', 'empty'],
   [' ', 'space'],
   ['\n', 'newline'],

@@ -84,7 +84,8 @@ const ts = {
 };
 
 // The lint rules read the same lists, so they never disagree with the library.
-const charsForLint = Object.fromEntries(Object.entries(spec.chars).map(([k, v]) => [v, k]));
+// '0' is data (a count, an offset, a stored flag) far more often than a character to pad with, so it is not refused.
+const charsForLint = Object.fromEntries(Object.entries(spec.chars).filter(([k]) => k !== 'zeroDigit').map(([k, v]) => [v, k]));
 const codesForLint = Object.fromEntries(Object.entries(spec.failureCodes).map(([k, v]) => [v.value, k]));
 const kernelTypes = ['Chars', 'Numbers', 'TimeUnits', 'Patterns', 'Radix', 'UrlSchemes', 'Result', 'Failure', 'FailureKind', 'FailureCode', 'FailureCodes', 'Entity', 'ValueObject', 'Validator', 'ReadModel', 'UseCase', 'Guard', 'Repository', 'Service', 'Mapper', 'RequestMapper', 'KeyValueStore', 'SecureStore', 'Logger', 'Clock', 'Spacing', 'Radii', 'TextSizes', 'Opacities', 'Motion', 'Breakpoints', 'NeutralColors'];
 // The names the same things had before the kernel: a second copy under an old name is still a second copy.

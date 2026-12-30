@@ -1,7 +1,9 @@
 import { Failure } from '../failure/failure.js';
 import { FailureCodes } from '../failure/failure-codes.js';
+import { messageOf } from '../internal/message-of.js';
 
-/** What every store answers when the thing under it threw. */
-export const readFailed = (cause: unknown): Failure => new Failure(FailureCodes.storageRead, { cause });
+/** What a store answers when reading threw. For the `toFailure` of an adapter's `guard`. */
+export const readFailed = (cause: unknown): Failure => new Failure(FailureCodes.storageRead, { message: messageOf(cause), cause });
 
-export const writeFailed = (cause: unknown): Failure => new Failure(FailureCodes.storageWrite, { cause });
+/** What a store answers when writing or removing threw. */
+export const writeFailed = (cause: unknown): Failure => new Failure(FailureCodes.storageWrite, { message: messageOf(cause), cause });

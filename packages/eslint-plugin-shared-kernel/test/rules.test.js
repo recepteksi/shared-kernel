@@ -13,6 +13,7 @@ tester.run('use-kernel-chars', plugin.rules['use-kernel-chars'], {
   valid: [
     "import x from '.'; import { Chars } from 'shared-kernel'; const a = Chars.empty;",
     "'use strict'; const name = 'Recipe';",
+    "const offset = '0';",
     "type Sign = '+' | '-';",
     "const signs = { '+': 1, '-': 2 };",
     'const view = <Text label="" />;',

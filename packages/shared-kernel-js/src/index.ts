@@ -37,6 +37,7 @@ export { FixedClock, SystemClock } from './ports/clock.js';
 export type { Clock } from './ports/clock.js';
 export { InMemoryKeyValueStore } from './ports/key-value-store.js';
 export { EncryptedStore } from './ports/encrypted-store.js';
+export { readFailed, writeFailed } from './ports/storage-failures.js';
 export { SystemSecureStore } from './ports/system-secure-store.js';
 export type { SecretBackend } from './ports/system-secure-store.js';
 export { WebStorageStore } from './ports/web-storage-store.js';

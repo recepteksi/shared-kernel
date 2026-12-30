@@ -2,7 +2,6 @@
 
 /// What each reserved character is called in `Chars`.
 const Map<String, String> charNames = <String, String>{
-  '0': 'zeroDigit',
   '': 'empty',
   ' ': 'space',
   '\n': 'newline',

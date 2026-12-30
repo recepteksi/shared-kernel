@@ -1,19 +1,25 @@
 #!/usr/bin/env node
-// A pull request that changes what a package ships has to raise the version, or merging it would release nothing.
+// A pull request that changes what a language ships has to raise that language's version, or merging it releases nothing.
 //   node tool/check-release.mjs origin/main
 import { execFileSync } from 'node:child_process';
+import { LANGUAGES, versionOf } from './version.mjs';
 
 const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
 const base = process.argv[2] ?? 'origin/main';
-const version = execFileSync('node', ['tool/version.mjs'], { encoding: 'utf8' }).trim();
+const changed = git('diff', '--name-only', `${base}...HEAD`).split('\n');
+const SHIPPED = /^packages\/([^/]+)\/(lib|src|index\.|pubspec\.yaml|package\.json)/;
 
-const shipped = git('diff', '--name-only', `${base}...HEAD`)
-  .split('\n')
-  .filter((path) => /^packages\/[^/]+\/(lib|src|index\.|pubspec\.yaml|package\.json)/.test(path));
-const isReleased = git('tag', '--list', `v${version}`) !== '';
-
-if (shipped.length > 0 && isReleased) {
-  console.error(`${version} is released already, and this changes:\n  ${shipped.join('\n  ')}\nRun node tool/version.mjs <next version>.`);
-  process.exit(1);
+let isStale = false;
+for (const [language, { packages }] of Object.entries(LANGUAGES)) {
+  const shipped = changed.filter((path) => packages.includes(SHIPPED.exec(path)?.[1]));
+  const version = versionOf(language);
+  if (shipped.length === 0) {
+    console.log(`${language}: nothing to release`);
+  } else if (git('tag', '--list', `${language}-v${version}`) === '') {
+    console.log(`${language}: merging releases ${version}`);
+  } else {
+    isStale = true;
+    console.error(`${language}: ${version} is released already, and this changes:\n  ${shipped.join('\n  ')}\nRun node tool/version.mjs ${language} <next version>.`);
+  }
 }
-console.log(shipped.length > 0 ? `merging releases ${version}` : 'nothing to release');
+if (isStale) process.exit(1);

@@ -1,6 +1,6 @@
 name: Publish to npm
 
-# Started by release.yml on the tag v1.2.3. Each package names this workflow as its trusted publisher on npmjs.com, so
+# Started by release.yml on a tag such as js-v1.2.3. Each package names this workflow as its trusted publisher on npmjs.com, so
 # there is no token, and npm shows where each version was built. https://docs.npmjs.com/trusted-publishers
 
 on:

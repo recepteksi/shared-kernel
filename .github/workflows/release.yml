@@ -1,6 +1,6 @@
 name: Release
 
-# A merge to main releases every package that is not at this version yet.
+# A merge to main releases each language whose version is new. A change to Dart releases the Dart packages only.
 #
 # pub.dev accepts a package only from a run on a tag, and a tag pushed with GITHUB_TOKEN starts no workflow. A
 # workflow_dispatch does, so this tags the commit and then dispatches the publishing workflows on those tags. No secret is
@@ -35,18 +35,25 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
-      - name: Release this version, unless it is out already
+      - name: Release each language whose version is not out yet
         run: |
           set -euo pipefail
-          version="$(node tool/version.mjs)"
-          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
-            echo "::notice::$version is released already"
-            exit 0
+          is_new() { ! git rev-parse -q --verify "refs/tags/$1" >/dev/null; }
+          dart="$(node tool/version.mjs dart)"
+          js="$(node tool/version.mjs js)"
+          if is_new "dart-v$dart"; then
+            for package in shared_kernel shared_kernel_flutter shared_kernel_lints shared_kernel_secure_storage; do
+              git tag "$package-v$dart"
+              git push origin "$package-v$dart"
+              gh workflow run publish-dart.yml --ref "$package-v$dart"
+            done
+            gh release create "dart-v$dart" --target "$GITHUB_SHA" --title "Dart $dart" --generate-notes
+          else
+            echo "::notice::Dart $dart is released already"
           fi
-          for package in shared_kernel shared_kernel_flutter shared_kernel_lints shared_kernel_secure_storage; do
-            git tag "$package-v$version"
-            git push origin "$package-v$version"
-            gh workflow run publish-dart.yml --ref "$package-v$version"
-          done
-          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --generate-notes
-          gh workflow run publish-npm.yml --ref "v$version"
+          if is_new "js-v$js"; then
+            gh release create "js-v$js" --target "$GITHUB_SHA" --title "TypeScript $js" --generate-notes
+            gh workflow run publish-npm.yml --ref "js-v$js"
+          else
+            echo "::notice::TypeScript $js is released already"
+          fi

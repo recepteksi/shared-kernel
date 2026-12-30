@@ -36,8 +36,14 @@ npm run verify
 
 ## Versions
 
-All six packages share one version, and [semantic versioning](https://semver.org) decides it. While it starts with 0, a
-breaking change raises the middle number.
+Each language has its own version, which all its packages share. [Semantic versioning](https://semver.org) decides it.
+While it starts with 0, a breaking change raises the middle number.
+
+| You change | Raise |
+|---|---|
+| Dart code | `dart` |
+| TypeScript code | `js` |
+| `spec/kernel.json` | both, because both really change |
 
 | Change | Example | Version |
 |---|---|---|
@@ -46,10 +52,10 @@ breaking change raises the middle number.
 | Fixes something | a validator that was too strict | 0.1.0 → 0.1.1 |
 
 ```sh
-node tool/version.mjs 0.1.1   # sets it everywhere; then write the changelogs
+node tool/version.mjs dart 0.1.1   # or js; then write the changelogs
 ```
 
 ## Releasing
 
-Merging to `main` releases. The workflow checks everything, tags the commit, and publishes each package that is not
-already at that version. A pull request that changes a package without raising the version fails its check.
+Merging to `main` releases. The workflow checks everything, then tags and publishes each language whose version is not out
+yet. A pull request that changes what a language ships without raising its version fails its check.

@@ -1,5 +1,6 @@
 import { Failure } from '../failure/failure.js';
 import { FailureCodes } from '../failure/failure-codes.js';
+import { messageOf } from '../internal/message-of.js';
 import { type Logger, SilentLogger } from '../ports/logger.js';
 import { fail, ok, type Result } from '../result/result.js';
 
@@ -16,7 +17,7 @@ export abstract class Guard {
       return ok(await body());
     } catch (error) {
       this.report(error);
-      return fail(toFailure?.(error) ?? new Failure(FailureCodes.unexpected, { cause: error }));
+      return fail(toFailure?.(error) ?? new Failure(FailureCodes.unexpected, { message: messageOf(error), cause: error }));
     }
   }
 
