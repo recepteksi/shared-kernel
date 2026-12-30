@@ -1,0 +1,25 @@
+import { failureCodesInOnePlace } from './lib/rules/failure-codes-in-one-place.js';
+import { noLocalKernelType } from './lib/rules/no-local-kernel-type.js';
+import { useKernelChars } from './lib/rules/use-kernel-chars.js';
+
+const plugin = {
+  meta: { name: 'eslint-plugin-shared-kernel', version: '0.1.0' },
+  rules: {
+    'use-kernel-chars': useKernelChars,
+    'no-local-kernel-type': noLocalKernelType,
+    'failure-codes-in-one-place': failureCodesInOnePlace,
+  },
+  configs: {},
+};
+
+plugin.configs.recommended = {
+  name: 'shared-kernel/recommended',
+  plugins: { 'shared-kernel': plugin },
+  rules: {
+    'shared-kernel/use-kernel-chars': 'error',
+    'shared-kernel/no-local-kernel-type': 'error',
+    'shared-kernel/failure-codes-in-one-place': 'error',
+  },
+};
+
+export default plugin;

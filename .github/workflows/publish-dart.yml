@@ -1,0 +1,41 @@
+name: Publish to pub.dev
+
+# Started by release.yml on a tag such as shared_kernel-v1.2.3; the tag says which package. Each package has automated
+# publishing switched on in its pub.dev admin page: this repository, the tag pattern <package>-v{{version}}, and
+# "workflow_dispatch" allowed. https://dart.dev/tools/pub/automated-publishing
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # how pub.dev knows this repository
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dart-lang/setup-dart@cee4e449d4fea02e63936d7de06aebedcd436e91 # v1
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          channel: stable
+      - name: Publish, unless this version is there already
+        run: |
+          set -euo pipefail
+          [ "$GITHUB_REF_TYPE" = tag ] || { echo "run this on a package tag" >&2; exit 1; }
+          package="${GITHUB_REF_NAME%-v*}"
+          version="${GITHUB_REF_NAME##*-v}"
+          is_out() { curl -sf "https://pub.dev/api/packages/$1/versions/$2" >/dev/null; }
+          if is_out "$package" "$version"; then echo "::notice::$package $version is out already"; exit 0; fi
+          # The Flutter package needs this version of the kernel to exist first.
+          if [ "$package" = shared_kernel_flutter ]; then
+            for _ in $(seq 10); do is_out shared_kernel "$version" && break; sleep 30; done
+            is_out shared_kernel "$version"
+          fi
+          flutter pub get
+          cd "packages/$package"
+          dart pub publish --force

@@ -1,0 +1,23 @@
+name: shared_kernel
+description: The small core every app shares. Results, failures with one list of codes, entities, value objects, storage and logging ports, design tokens. Pure Dart.
+version: 0.1.0
+repository: https://github.com/recepteksi/shared-kernel/tree/main/packages/shared_kernel
+issue_tracker: https://github.com/recepteksi/shared-kernel/issues
+topics:
+  - architecture
+  - clean-architecture
+  - ddd
+  - result
+  - design-tokens
+
+environment:
+  sdk: ^3.8.0
+
+resolution: workspace
+
+dependencies:
+  meta: ^1.15.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

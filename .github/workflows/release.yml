@@ -1,0 +1,52 @@
+name: Release
+
+# A merge to main releases every package that is not at this version yet.
+#
+# pub.dev accepts a package only from a run on a tag, and a tag pushed with GITHUB_TOKEN starts no workflow. A
+# workflow_dispatch does, so this tags the commit and then dispatches the publishing workflows on those tags. No secret is
+# kept anywhere: both registries trust this repository's short-lived identity (OIDC).
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+
+  tag:
+    name: Tag and publish
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # the tags and the GitHub release
+      actions: write # starting the publishing workflows
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Release this version, unless it is out already
+        run: |
+          set -euo pipefail
+          version="$(node tool/version.mjs)"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "::notice::$version is released already"
+            exit 0
+          fi
+          for package in shared_kernel shared_kernel_flutter shared_kernel_lints; do
+            git tag "$package-v$version"
+            git push origin "$package-v$version"
+            gh workflow run publish-dart.yml --ref "$package-v$version"
+          done
+          gh release create "v$version" --target "$GITHUB_SHA" --title "v$version" --generate-notes
+          gh workflow run publish-npm.yml --ref "v$version"

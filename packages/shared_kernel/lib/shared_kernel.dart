@@ -1,0 +1,41 @@
+/// The small core every app shares.
+///
+/// * **Constants**: [Chars], [Numbers], [TimeUnits], [Patterns]
+/// * **Outcomes**: [Result], [Failure], [FailureKind], [FailureCodes]
+/// * **Building blocks**: [Entity], [ValueObject], [ReadModel], [UseCase], [Repository], [Service]
+/// * **Ports** an app plugs its own adapters into: [KeyValueStore], [Logger], [Clock]
+/// * **Design tokens**: [Spacing], [Radii], [TextSizes], [Motion], [contrastRatio]
+library;
+
+export 'src/base/entity.dart' show Entity;
+export 'src/base/guard.dart' show Guard;
+export 'src/base/mapper.dart' show Mapper, RequestMapper;
+export 'src/base/read_model.dart' show ReadModel;
+export 'src/base/repository.dart' show Repository;
+export 'src/base/service.dart' show Service;
+export 'src/base/use_case.dart' show UseCase;
+export 'src/base/validator.dart' show Validator;
+export 'src/base/validators.dart'
+    show ContainedIn, EmailShape, LengthBetween, MatchesPattern, NotBlank, NotEmptyList, WithinRange;
+export 'src/base/value_object.dart' show ValueObject;
+export 'src/constants/chars.dart' show Chars;
+export 'src/constants/numbers.dart' show Numbers;
+export 'src/constants/patterns.dart' show Patterns;
+export 'src/constants/time_units.dart' show TimeUnits;
+export 'src/design/breakpoints.dart' show Breakpoints;
+export 'src/design/contrast.dart' show contrastRatio, hasReadableContrast;
+export 'src/design/motion.dart' show Motion;
+export 'src/design/neutral_colors.dart' show NeutralColors;
+export 'src/design/opacities.dart' show Opacities;
+export 'src/design/radii.dart' show Radii;
+export 'src/design/spacing.dart' show Spacing;
+export 'src/design/text_sizes.dart' show TextSizes;
+export 'src/failure/failure.dart' show Failure;
+export 'src/failure/failure_code.dart' show FailureCode;
+export 'src/failure/failure_codes.dart' show FailureCodes;
+export 'src/failure/failure_kind.dart' show FailureKind;
+export 'src/json/json_fields.dart' show JsonFields;
+export 'src/ports/clock.dart' show Clock, FixedClock, SystemClock;
+export 'src/ports/key_value_store.dart' show InMemoryKeyValueStore, KeyValueStore, SecureStore;
+export 'src/ports/logger.dart' show LogLevel, Logger, SilentLogger;
+export 'src/result/result.dart' show Err, Ok, Result;

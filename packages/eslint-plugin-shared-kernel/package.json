@@ -1,0 +1,25 @@
+{
+  "name": "eslint-plugin-shared-kernel",
+  "version": "0.1.0",
+  "description": "ESLint rules that keep an app on shared-kernel: no second copy of its characters, types or failure codes.",
+  "keywords": ["eslint", "eslintplugin", "eslint-plugin", "shared-kernel", "architecture", "ddd"],
+  "license": "MIT",
+  "author": "Recep Ekşi",
+  "repository": { "type": "git", "url": "git+https://github.com/recepteksi/shared-kernel.git", "directory": "packages/eslint-plugin-shared-kernel" },
+  "homepage": "https://github.com/recepteksi/shared-kernel/tree/main/packages/eslint-plugin-shared-kernel#readme",
+  "bugs": { "url": "https://github.com/recepteksi/shared-kernel/issues" },
+  "type": "module",
+  "sideEffects": false,
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "index.d.ts", "lib", "CHANGELOG.md"],
+  "engines": { "node": ">=20" },
+  "peerDependencies": { "eslint": ">=9" },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.js\"",
+    "check:pack": "publint --strict && attw --pack . --profile esm-only"
+  }
+}

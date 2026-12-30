@@ -1,0 +1,43 @@
+import 'package:meta/meta.dart';
+import 'package:shared_kernel/src/failure/failure.dart';
+import 'package:shared_kernel/src/failure/failure_codes.dart';
+import 'package:shared_kernel/src/ports/logger.dart';
+import 'package:shared_kernel/src/result/result.dart';
+
+/// The one place an app catches an error. Everything else writes the happy path and hands it over:
+///
+/// * [guard] turns a throw into an [Err];
+/// * [guardOr] turns it into a fallback, for work that may quietly fail.
+///
+/// Every throw is logged with its stack, so nothing fails in silence.
+mixin Guard {
+  /// Where throws are reported.
+  Logger get logger;
+
+  /// [body]'s value, or the failure [toFailure] makes of what it threw.
+  ///
+  /// Without [toFailure], or when it answers `null`, the failure is `FailureCodes.unexpected`.
+  @nonVirtual
+  Future<Result<T>> guard<T>(Future<T> Function() body, {Failure? Function(Object error)? toFailure}) async {
+    try {
+      return Ok(await body());
+    } catch (error, stackTrace) {
+      _report(error, stackTrace);
+      return Err(toFailure?.call(error) ?? Failure(FailureCodes.unexpected, cause: error, stackTrace: stackTrace));
+    }
+  }
+
+  /// [body]'s value, or [fallback] when it threw.
+  @nonVirtual
+  Future<T> guardOr<T>(Future<T> Function() body, T fallback) async {
+    try {
+      return await body();
+    } catch (error, stackTrace) {
+      _report(error, stackTrace);
+      return fallback;
+    }
+  }
+
+  void _report(Object error, StackTrace stackTrace) =>
+      logger.error('$runtimeType: $error', error: error, stackTrace: stackTrace);
+}

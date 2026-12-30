@@ -1,0 +1,34 @@
+{
+  "name": "shared-kernel-workspace",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/shared-kernel-js",
+    "packages/eslint-plugin-shared-kernel"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node tool/generate.mjs",
+    "lint": "eslint .",
+    "build": "npm run build -w shared-kernel",
+    "typecheck": "npm run typecheck -w shared-kernel",
+    "test": "npm test --workspaces",
+    "check:pack": "npm run check:pack --workspaces",
+    "check:dart": "dart format -o none --set-exit-if-changed packages && dart analyze --fatal-infos packages",
+    "check:generated": "node tool/generate.mjs --check && node tool/check-parity.mjs && node tool/version.mjs",
+    "test:dart": "cd packages/shared_kernel && dart test && cd ../shared_kernel_lints && dart test && cd ../shared_kernel_flutter && flutter test",
+    "verify:js": "npm run lint && npm run typecheck && npm run build && npm test && npm run check:pack",
+    "verify": "npm run check:generated && npm run check:dart && npm run test:dart && npm run verify:js"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "@typescript-eslint/parser": "^8.79.0",
+    "eslint": "^10.17.0",
+    "publint": "^0.3.25",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.79.0"
+  }
+}
