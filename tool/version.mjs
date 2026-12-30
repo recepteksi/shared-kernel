@@ -13,9 +13,9 @@ const kernelIn = (name) => [`packages/${name}/pubspec.yaml`, /^ {2}shared_kernel
 
 export const LANGUAGES = {
   dart: {
-    packages: ['shared_kernel', 'shared_kernel_flutter', 'shared_kernel_lints', 'shared_kernel_secure_storage'],
+    packages: ['shared_kernel', 'shared_kernel_flutter', 'shared_kernel_lints'],
     manifest: (name) => [`packages/${name}/pubspec.yaml`, /^version: (.+)$/m],
-    also: [kernelIn('shared_kernel_flutter'), kernelIn('shared_kernel_secure_storage')],
+    also: [kernelIn('shared_kernel_flutter')],
   },
   js: {
     packages: ['shared-kernel-js', 'eslint-plugin-shared-kernel'],

@@ -1,6 +1,6 @@
 name: shared_kernel_flutter
-description: The Flutter half of shared_kernel. A palette with the same roles in every app and its Material theme, a shared_preferences store and a logger.
-version: 0.1.0
+description: The Flutter half of shared_kernel. A palette with the same roles in every app and its Material theme, plain and encrypted storage, and a logger.
+version: 0.1.1
 repository: https://github.com/recepteksi/shared-kernel/tree/main/packages/shared_kernel_flutter
 issue_tracker: https://github.com/recepteksi/shared-kernel/issues
 topics:
@@ -18,8 +18,9 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
+  flutter_secure_storage: ">=10.0.0 <12.0.0"
   material_ui: ^1.1.0
-  shared_kernel: ^0.1.0
+  shared_kernel: ^0.1.1
   shared_preferences: ^2.3.0
 
 dev_dependencies:

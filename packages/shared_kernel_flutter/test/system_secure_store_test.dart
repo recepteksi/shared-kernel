@@ -1,8 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_kernel/shared_kernel.dart';
-import 'package:shared_kernel_secure_storage/shared_kernel_secure_storage.dart';
+import 'package:shared_kernel_flutter/shared_kernel_flutter.dart';
 
 final class _Locked extends Fake implements FlutterSecureStorage {
   @override
