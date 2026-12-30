@@ -15,7 +15,7 @@ export default [sharedKernel.configs.recommended];
 ```
 
 `configs.strict` adds two of ESLint's own: one class per file (`max-classes-per-file`; types and interfaces do not count) and
-at most 300 lines (`max-lines`).
+at most 300 lines of code (`max-lines`; comments and empty lines do not count).
 
 ## use-kernel-chars
 

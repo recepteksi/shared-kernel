@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- `short_file` counts lines of code: comments and empty lines are free.
+
 ## 0.1.2
 
 - Three rules about how code is written, off until an app switches them on: `one_type_per_file`, `catch_only_in_guard`, `short_file`.

@@ -27,7 +27,7 @@ These are about how the code is written, and off until you switch them on:
 |---|---|
 | `one_type_per_file` | A second public type in a file. A sealed type and its cases may share one |
 | `catch_only_in_guard` | `catch`, `on` and `catchError`: the kernel's `Guard` catches, logs and answers with a `Result` |
-| `short_file` | A file of more than 300 lines |
+| `short_file` | A file of more than 300 lines of code; comments and empty lines do not count |
 
 ```yaml
 plugins:
