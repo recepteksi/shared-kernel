@@ -134,4 +134,10 @@ class ShortFileTest extends AnalysisRuleTest {
   Future<void> test_longFile() => assertDiagnostics(_linesOf(301), [lint(0, 5)]);
 
   Future<void> test_longestAllowed() => assertNoDiagnostics('${_linesOf(300)}\n');
+
+  Future<void> test_commentsAndEmptyLinesDoNotCount() =>
+      assertNoDiagnostics('/// About it.\n${_linesOf(300)}\n\n// The end.\n');
+
+  Future<void> test_textOverSeveralLinesCounts() =>
+      assertDiagnostics("const text = '''${'a\\n' * 300}''';".replaceAll(r'\n', '\n'), [lint(0, 5)]);
 }

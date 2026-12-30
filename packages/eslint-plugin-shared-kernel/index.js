@@ -3,7 +3,7 @@ import { noLocalKernelType } from './lib/rules/no-local-kernel-type.js';
 import { useKernelChars } from './lib/rules/use-kernel-chars.js';
 
 const plugin = {
-  meta: { name: '@shared-kernel/eslint-plugin', version: '0.1.2' },
+  meta: { name: '@shared-kernel/eslint-plugin', version: '0.1.3' },
   rules: {
     'use-kernel-chars': useKernelChars,
     'no-local-kernel-type': noLocalKernelType,
@@ -30,7 +30,7 @@ plugin.configs.strict = {
     ...plugin.configs.recommended.rules,
     // Small types beside the code that uses them are how TypeScript is written, so only classes are counted.
     'max-classes-per-file': ['error', 1],
-    'max-lines': ['error', { max: 300 }],
+    'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
   },
 };
 

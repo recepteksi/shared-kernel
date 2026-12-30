@@ -79,6 +79,7 @@ describe('strict', () => {
   it('refuses a second class in a file, and a file of more than 300 lines', () => {
     assert.deepEqual(problemsIn('class A {}\nclass B {}'), ['max-classes-per-file']);
     assert.deepEqual(problemsIn('a();\n'.repeat(301)), ['max-lines']);
+    assert.deepEqual(problemsIn('// Why.\n\na();\n'.repeat(300)), []);
     assert.deepEqual(problemsIn('class A {}\ntry { a(); } catch { b(); }'), []);
   });
 });

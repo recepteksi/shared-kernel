@@ -33,7 +33,7 @@ How code is written follows its language, and the library's own lint rules check
 |---|---|---|
 | Per file | One public type, named after it; a sealed type may keep its cases | One class; small types stay beside the code that uses them |
 | Errors | Caught only by `Guard` | `Guard` for work that can fail; `catch` where the language needs it |
-| Length | 300 lines | 300 lines |
+| Length | 300 lines of code | 300 lines of code |
 
 Public members are documented. A bug fix comes with the test that would have caught it.
 

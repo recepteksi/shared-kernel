@@ -1,6 +1,6 @@
 {
   "name": "@shared-kernel/eslint-plugin",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "ESLint rules that keep an app on shared-kernel: no second copy of its characters, types or failure codes.",
   "keywords": ["eslint", "eslintplugin", "eslint-plugin", "shared-kernel", "architecture", "ddd"],
   "license": "MIT",

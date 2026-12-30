@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- `strict` counts lines of code: comments and empty lines are free.
+
 ## 0.1.2
 
 - Config `strict`: `recommended`, one class per file and at most 300 lines a file. `recommended` is as it was.
