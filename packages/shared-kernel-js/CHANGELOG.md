@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- `guard` keeps its promise when `toFailure` throws too: the answer is `unexpected`, and both throws are logged.
+- Two different regular expressions, URLs or other objects that hide what they hold are no longer equal inside a value object or a read model.
+
 ## 0.1.1
 
 - `Failure.fromHttpStatus`: only 400 and 422 are `validation`; a 4xx nobody expected is `unexpected`.

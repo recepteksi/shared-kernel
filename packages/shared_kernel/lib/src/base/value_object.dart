@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart';
-import 'package:shared_kernel/src/base/validator.dart';
+import 'package:shared_kernel/src/validators/validator.dart';
 import 'package:shared_kernel/src/failure/failure.dart';
+import 'package:shared_kernel/src/internal/debug_text.dart';
 import 'package:shared_kernel/src/internal/deep_equality.dart';
 import 'package:shared_kernel/src/result/result.dart';
 
@@ -49,6 +50,7 @@ abstract class ValueObject<T> {
   @nonVirtual
   int get hashCode => Object.hash(runtimeType, deepHash(value));
 
+  /// The type, and its [value] while developing. A release build names the type only: the value can be a password.
   @override
-  String toString() => '$runtimeType($value)';
+  String toString() => '$runtimeType(${debugText(() => '$value')})';
 }

@@ -113,6 +113,15 @@ void main() {
       expect((await failing((_) => null))?.code, FailureCodes.unexpected);
     });
 
+    test('a throw from the function that names the failure does not escape either', () async {
+      final result = await const _Notes().guard<int>(
+        () async => throw const FormatException('first'),
+        toFailure: (_) => throw StateError('second'),
+      );
+      expect(result.failureOrNull?.code, FailureCodes.unexpected);
+      expect(result.failureOrNull?.cause, isA<FormatException>());
+    });
+
     test('writes to the app\'s logger when it has none of its own', () async {
       final log = _Lines();
       Logger.app = log;

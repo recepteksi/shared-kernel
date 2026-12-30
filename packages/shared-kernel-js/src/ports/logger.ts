@@ -28,8 +28,3 @@ export abstract class Logger {
     this.log(LogLevel.error, message, details);
   }
 }
-
-/** Writes nothing. */
-export class SilentLogger extends Logger {
-  log(): void {}
-}

@@ -1,7 +1,8 @@
 import { Failure } from '../failure/failure.js';
 import { FailureCodes } from '../failure/failure-codes.js';
 import { messageOf } from '../internal/message-of.js';
-import { type Logger, SilentLogger } from '../ports/logger.js';
+import type { Logger } from '../ports/logger.js';
+import { SilentLogger } from '../ports/silent-logger.js';
 import { fail, ok, type Result } from '../result/result.js';
 
 /**
@@ -17,7 +18,7 @@ export abstract class Guard {
       return ok(await body());
     } catch (error) {
       this.report(error);
-      return fail(toFailure?.(error) ?? new Failure(FailureCodes.unexpected, { message: messageOf(error), cause: error }));
+      return fail(this.failureOf(error, toFailure));
     }
   }
 
@@ -28,6 +29,17 @@ export abstract class Guard {
     } catch (error) {
       this.report(error);
       return fallback;
+    }
+  }
+
+  /** `toFailure` is an app's own code: when it throws too, the answer is still a failure and not that throw. */
+  private failureOf(error: unknown, toFailure?: (error: unknown) => Failure | null): Failure {
+    const unexpected = new Failure(FailureCodes.unexpected, { message: messageOf(error), cause: error });
+    try {
+      return toFailure?.(error) ?? unexpected;
+    } catch (second) {
+      this.report(second);
+      return unexpected;
     }
   }
 

@@ -14,6 +14,9 @@ import sharedKernel from '@shared-kernel/eslint-plugin';
 export default [sharedKernel.configs.recommended];
 ```
 
+`configs.strict` adds two of ESLint's own: one class per file (`max-classes-per-file`; types and interfaces do not count) and
+at most 300 lines (`max-lines`).
+
 ## use-kernel-chars
 
 Refuses `''`, `', '` and the other characters `Chars` names. Where the language itself wants a literal (an import, a key,

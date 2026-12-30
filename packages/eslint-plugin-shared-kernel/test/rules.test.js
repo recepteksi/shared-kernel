@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import tsParser from '@typescript-eslint/parser';
-import { RuleTester } from 'eslint';
+import { Linter, RuleTester } from 'eslint';
 import plugin from '../index.js';
 
 RuleTester.describe = describe;
@@ -58,13 +58,27 @@ tester.run('failure-codes-in-one-place', plugin.rules['failure-codes-in-one-plac
 });
 
 describe('the plugin', () => {
-  it('turns every rule on in its recommended config', () => {
-    const { rules } = plugin.configs.recommended;
-    assert.deepEqual(Object.keys(rules), Object.keys(plugin.rules).map((name) => `shared-kernel/${name}`));
+  it('leaves how the code is written out of recommended, so an update never breaks an app', () => {
+    const rules = ['use-kernel-chars', 'no-local-kernel-type', 'failure-codes-in-one-place'];
+    assert.deepEqual(Object.keys(plugin.configs.recommended.rules), rules.map((name) => `shared-kernel/${name}`));
   });
 
   it('says the version of its package', () => {
     const { version } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
     assert.equal(plugin.meta.version, version);
+  });
+});
+
+describe('strict', () => {
+  const problemsIn = (code) => new Linter().verify(code, [{ ...plugin.configs.strict, files: ['**/*.js'] }], 'a.js').map(({ ruleId }) => ruleId);
+
+  it('has the rules of recommended', () => {
+    for (const [name, level] of Object.entries(plugin.configs.recommended.rules)) assert.equal(plugin.configs.strict.rules[name], level, name);
+  });
+
+  it('refuses a second class in a file, and a file of more than 300 lines', () => {
+    assert.deepEqual(problemsIn('class A {}\nclass B {}'), ['max-classes-per-file']);
+    assert.deepEqual(problemsIn('a();\n'.repeat(301)), ['max-lines']);
+    assert.deepEqual(problemsIn('class A {}\ntry { a(); } catch { b(); }'), []);
   });
 });

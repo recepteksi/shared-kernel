@@ -94,6 +94,7 @@ describe('the building blocks', () => {
     for (const [a, b] of different) assert.ok(!new Tags(a).equals(new Tags(b)));
     assert.ok(new Home({ a: [1] }).equals(new Home({ a: [1] })) && !new Home(1).equals(new Home(2)) && !new Home(1).equals({}));
     assert.ok(!new Tags(1).equals(1));
+    assert.ok(!new Tags(/a/).equals(new Tags(/b/)) && !new Tags(new URL('https://a.b')).equals(new Tags(new URL('https://c.d'))));
   });
 
   it('turns a throw into a failure, and logs it', async () => {
@@ -110,9 +111,12 @@ describe('the building blocks', () => {
     assert.equal(codeOf((await notes.load(broken)).failure), 'unexpected');
     assert.equal(codeOf((await notes.load(broken, () => failure)).failure), 'not_found');
     assert.equal(codeOf((await notes.load(broken, () => null)).failure), 'unexpected');
+    const twice = await notes.load(broken, () => { throw new Error('second'); });
+    assert.equal(twice.failure.code, FailureCodes.unexpected);
+    assert.equal(twice.failure.message, 'disk');
     assert.deepEqual([await notes.loadOr(broken), await notes.loadOr(async () => 5)], [0, 5]);
     assert.deepEqual(lines[0], ['error', 'Notes: Error: disk', 'disk']);
-    assert.equal(lines.length, 4);
+    assert.equal(lines.length, 6);
     assert.equal(await new Notes().loadOr(broken), 0);
     assert.ok(new Mail());
   });

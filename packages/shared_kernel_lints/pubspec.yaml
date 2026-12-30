@@ -1,6 +1,6 @@
 name: shared_kernel_lints
 description: Analyzer rules that keep an app on shared_kernel. No second copy of its characters, types or failure codes, in the editor and in dart analyze.
-version: 0.1.1
+version: 0.1.2
 repository: https://github.com/recepteksi/shared-kernel/tree/main/packages/shared_kernel_lints
 issue_tracker: https://github.com/recepteksi/shared-kernel/issues
 topics:

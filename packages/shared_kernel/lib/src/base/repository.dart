@@ -1,5 +1,5 @@
 import 'package:shared_kernel/src/base/guard.dart';
-import 'package:shared_kernel/src/ports/logger.dart';
+import 'package:shared_kernel/src/logging/logger.dart';
 
 /// Data kept or fetched for the domain. Its callers get a `Result`, never a throw.
 abstract class Repository with Guard {
